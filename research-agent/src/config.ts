@@ -13,7 +13,7 @@ const ConfigSchema = z.object({
   OPENALEX_API_KEY: optionalString,
   OPENALEX_MAILTO: z.preprocess(emptyToUndefined, z.string().email().optional()),
 
-  LLM_PROVIDER: z.preprocess(emptyToUndefined, z.enum(["openai", "anthropic", "mock"]).default("mock")),
+  LLM_PROVIDER: z.preprocess(emptyToUndefined, z.enum(["none", "openai", "anthropic", "mock"]).default("none")),
   LLM_MODEL: optionalString,
   LLM_API_KEY: optionalString,
   LLM_BASE_URL: z.preprocess(emptyToUndefined, z.string().url().optional()),

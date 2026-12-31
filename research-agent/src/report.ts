@@ -1,6 +1,7 @@
 // The Markdown report: Findings, Conflicts, Sources, Gaps. Every claim is
 // printed with its confidence, its source, and each verbatim quote.
 import type { Claim, Gap, Passage, SourceRecord } from "./schemas.js";
+import { RULE_SOURCES } from "./pipeline/rules.js";
 import { citedRecords, type RunResult } from "./pipeline/run.js";
 
 function quoteBlock(text: string): string {
@@ -42,6 +43,9 @@ export function renderReport(result: RunResult): string {
   const sources = citedRecords(result);
   const sourceNumber = new Map(sources.map((r, i) => [r.id, i + 1]));
   const out: string[] = [`# ${result.run.question}`, "", `Run ${result.run.id}, ${result.run.created_at}. ${result.claims.length} verified claim(s) from ${sources.length} source(s).`, ""];
+  if (result.mode === "rules") {
+    out.push("Read without an AI model. Each claim is one museum record field, quoted exactly and named. Archives and scholarship were not read, and there are no summaries.", "");
+  }
 
   out.push("## Findings", "");
   for (const sq of result.plan.sub_questions) {
@@ -49,7 +53,7 @@ export function renderReport(result: RunResult): string {
     const summary = result.findings.filter((f) => f.sub_question_id === sq.id);
     for (const f of summary) out.push(`${f.text} (${f.claim_ids.join(", ")})`, "");
     const claims = result.claims.filter((c) => c.sub_question_ids?.includes(sq.id));
-    if (claims.length === 0) out.push("No verified claims. See Gaps.", "");
+    if (claims.length === 0) out.push(result.mode === "rules" && !sq.route.some((s) => RULE_SOURCES.has(s)) ? "Not searched without an AI model. See Gaps." : "No verified claims. See Gaps.", "");
     for (const c of claims) out.push(...claimLines(c, sourceNumber, passages));
     if (claims.length > 0) out.push("");
   }

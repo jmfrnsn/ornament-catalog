@@ -14,11 +14,14 @@ import { detectConflicts } from "./conflicts.js";
 import { dedupe, type RecordGroup } from "./dedupe.js";
 import { collectPassages, extractClaims, type DraftClaim } from "./extract.js";
 import { retrieve } from "./retrieve.js";
+import { extractByRules, rulesPlan, titleMatchesSearch } from "./rules.js";
 import { synthesize } from "./synthesize.js";
 import { verifyClaims } from "./verify.js";
 
 export interface RunResult {
   run: Run;
+  /** "rules" when no AI model was used: claims are read from museum record fields. */
+  mode: "model" | "rules";
   plan: Plan;
   groups: RecordGroup[];
   /** Passages read for each group, keyed by the group's record id. */
@@ -33,7 +36,8 @@ export interface RunResult {
 export interface RunOptions {
   plan: Plan;
   registry: AdapterRegistry;
-  llm: LlmClient;
+  /** null runs the no-key mode: museum fields by rules, no summaries. */
+  llm: LlmClient | null;
   config: Config;
   runId?: string;
   now?: () => Date;
@@ -44,11 +48,25 @@ export async function runPipeline(opts: RunOptions): Promise<RunResult> {
   const runId = opts.runId ?? randomUUID();
   const now = opts.now ?? (() => new Date());
   const gaps: Gap[] = [];
+  const mode = llm ? "model" : "rules";
+  // Without a model, only sources the rules can read are searched; the plan itself is kept for the report.
+  const searchPlan = llm ? plan : rulesPlan(plan).plan;
+  if (!llm) gaps.push(...rulesPlan(plan).gaps);
 
-  const retrieved = await retrieve(plan, registry, config.TOP_N_PER_SUBQUERY);
+  const retrieved = await retrieve(searchPlan, registry, config.TOP_N_PER_SUBQUERY);
   gaps.push(...retrieved.gaps);
-  const groups = dedupe(retrieved.records, registry);
   const seedRecordId = plan.seed ? retrieved.records.find((r) => r.sub_question_ids.length === 0)?.record.id : undefined;
+  let groups = dedupe(retrieved.records, registry);
+  if (!llm) {
+    const isSeed = (g: RecordGroup) => g.members.some((m) => m.id === seedRecordId);
+    const seedTitle = groups.find(isSeed)?.record.title;
+    const searchesFor = (g: RecordGroup) => plan.sub_questions.filter((sq) => g.sub_question_ids.includes(sq.id));
+    const kept = groups.filter((g) => isSeed(g) || titleMatchesSearch(g.record.title, searchesFor(g), seedTitle));
+    if (kept.length < groups.length) {
+      gaps.push({ kind: "needs_model", message: `${groups.length - kept.length} search result(s) not read: their titles share fewer than two words with the search or the catalog entry, and without an AI model nothing else checks relevance` });
+    }
+    groups = kept;
+  }
   log.info("retrieved", { records: retrieved.records.length, groups: groups.length });
 
   const collected = await collectPassages(groups, plan, registry, {
@@ -62,6 +80,10 @@ export async function runPipeline(opts: RunOptions): Promise<RunResult> {
 
   const drafts: DraftClaim[] = [];
   for (const item of collected.items) {
+    if (!llm) {
+      drafts.push(...extractByRules(item));
+      continue;
+    }
     const out = await extractClaims(llm, item);
     drafts.push(...out.drafts);
     gaps.push(...out.gaps);
@@ -78,7 +100,7 @@ export async function runPipeline(opts: RunOptions): Promise<RunResult> {
   for (const item of collected.items) passagesByRecord.set(item.group.record.id, item.passages);
   const related = relateImpressions(collected.items.map((i) => i.group.record), passagesByRecord);
 
-  const synth = await synthesize(llm, plan, claims, passageById, runId);
+  const synth = llm ? await synthesize(llm, plan, claims, passageById, runId) : { findings: [], conflicts: [], gaps: [] };
   gaps.push(...synth.gaps);
   const conflicts = [...detectConflicts(claims, records, related, runId), ...synth.conflicts].map((c, i) => ({ ...c, id: `k${i + 1}` }));
 
@@ -87,7 +109,7 @@ export async function runPipeline(opts: RunOptions): Promise<RunResult> {
   }
 
   const run: Run = { id: runId, question: plan.question, sub_questions: plan.sub_questions, created_at: now().toISOString(), config: configSnapshot(config) };
-  return { run, plan, groups, passages, claims, findings: synth.findings, conflicts, related, gaps };
+  return { run, mode, plan, groups, passages, claims, findings: synth.findings, conflicts, related, gaps };
 }
 
 /** Records that at least one claim cites, in first-cited order. */
