@@ -445,12 +445,11 @@ body {
 
 .ornament-panel {
   position: sticky;
-  top: 1.5rem;
+  top: 0;
   align-self: start;
   display: flex;
   flex-direction: column;
-  height: calc(100vh - 3rem);
-  max-height: 52rem;
+  height: var(--panel-height, 100svh);
   min-height: 20rem;
   background: var(--paper);
   font-family: var(--font-mono), ui-monospace, monospace;
@@ -477,33 +476,50 @@ body {
 }
 .ornament-panel-action:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .ornament-panel-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; container-type: inline-size; }
-.ornament-panel-detail { display: flex; flex-direction: column; gap: 1.5rem; padding: 1.5rem; }
-.ornament-panel-image { position: relative; flex-shrink: 0; width: 100%; height: min(44vh, 26rem); }
-.ornament-panel-text { display: flex; flex-direction: column; gap: 1.25rem; }
+/* The image takes whatever height the text leaves, so the panel never ends in blank space. */
+.ornament-panel-detail { display: flex; flex-direction: column; height: 100%; }
+.ornament-panel-image { position: relative; flex: 1 1 auto; min-height: 16rem; margin: 1.5rem 1.5rem 0; }
+.ornament-panel-text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 1.25rem 1.5rem;
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+  border-top: 1px solid var(--index-rule);
+}
+.ornament-panel-text > * { grid-column: 1 / -1; }
 .ornament-panel-heading {
   font-family: var(--font-serif), "Times New Roman", serif;
   font-size: 1.125rem;
   line-height: 1.35;
   letter-spacing: -0.03em;
   color: var(--ink);
+  text-wrap: pretty;
 }
-.ornament-panel-meta { display: grid; gap: 0.6rem; }
-.ornament-panel-meta > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.75rem; }
+.ornament-panel-meta {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.5rem;
+}
+.ornament-panel-meta > div { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+.ornament-panel-meta > .is-wide { grid-column: 1 / -1; }
 .ornament-panel-meta dt,
 .ornament-panel-link {
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 300;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--ink) 80%, transparent);
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
 }
 .ornament-panel-meta dd {
   font-family: var(--font-serif), "Times New Roman", serif;
   font-size: 0.9375rem;
-  line-height: 1.4;
+  line-height: 1.35;
   color: var(--ink);
 }
-.ornament-panel-link { text-decoration: underline; text-underline-offset: 4px; }
+.ornament-panel-link { white-space: nowrap; text-decoration: underline; text-underline-offset: 4px; }
 .ornament-panel-link:hover { color: var(--ink); }
 
 /* Region rows on the globe reuse the list row rhythm */
@@ -546,15 +562,13 @@ body {
   background: color-mix(in srgb, var(--ink) 28%, transparent);
 }
 
-/* Wide panel: image and text side by side */
+/* Wide panel: details read across in one band under the image */
 @container (min-width: 44rem) {
-  .ornament-panel-detail {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(16rem, 1fr);
-    gap: 2.5rem;
-    align-items: start;
-    padding: 2rem;
-  }
-  .ornament-panel-detail .ornament-panel-image { height: min(calc(100vh - 16rem), 40rem); }
-  .ornament-panel-detail .ornament-panel-text { padding-top: 0.25rem; }
+  .ornament-panel-image { margin: 2rem 2rem 0; }
+  .ornament-panel-text { padding: 1.25rem 2rem 1.5rem; }
+  .ornament-panel-heading { font-size: 1.25rem; }
+  .ornament-panel-meta { grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.9fr) minmax(0, 1.4fr) minmax(0, 1.3fr) minmax(0, 1fr); }
+  .ornament-panel-meta > .is-wide { grid-column: auto; }
+  .ornament-panel-text .ornament-panel-heading { grid-column: 1; }
+  .ornament-panel-text .ornament-panel-link { grid-column: 2; grid-row: 1; }
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useRef, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
 import { OrnamentImage } from "@/components/ornaments/OrnamentImage";
@@ -43,9 +43,32 @@ export function SpecimenPanel({
   }, [onClose]);
 
   const isPhone = useIsPhone();
+  const panelRef = useRef<HTMLElement>(null);
+  // A sticky panel starts below the page header, then rises to the top as the page
+  // scrolls. Sizing it to the visible space keeps its bottom on the viewport edge.
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!panel || isPhone || panel.closest(".ornament-geo-layout")) return;
+    let frame = 0;
+    const fit = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const top = Math.max(panel.getBoundingClientRect().top, 0);
+        panel.style.setProperty("--panel-height", `${window.innerHeight - top}px`);
+      });
+    };
+    fit();
+    window.addEventListener("scroll", fit, { passive: true });
+    window.addEventListener("resize", fit);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", fit);
+      window.removeEventListener("resize", fit);
+    };
+  }, [isPhone]);
 
   const panel = (
-    <aside className={`ornament-panel${isPhone ? " is-sheet" : ""}`} aria-label={label} data-testid="specimen-panel">
+    <aside ref={panelRef} className={`ornament-panel${isPhone ? " is-sheet" : ""}`} aria-label={label} data-testid="specimen-panel">
       <div className="ornament-panel-bar">
         {onBack ? (
           <button type="button" className="ornament-panel-action" onClick={onBack}>
@@ -104,7 +127,7 @@ export function SpecimenDetail({ figure }: { figure: OrnamentFigure }) {
             src={source.imageUrl}
             alt={source.title}
             fill
-            sizes="(max-width: 767px) 90vw, 34vw"
+            sizes="(max-width: 767px) 90vw, 60vw"
             className="object-contain"
           />
         ) : null}
@@ -113,7 +136,7 @@ export function SpecimenDetail({ figure }: { figure: OrnamentFigure }) {
         <h2 className="ornament-panel-heading">{source.title}</h2>
         <dl className="ornament-panel-meta">
           {meta.map((entry) => (
-            <div key={entry.label}>
+            <div key={entry.label} className={entry.label === "By" ? "is-wide" : undefined}>
               <dt>{entry.label}</dt>
               <dd>{entry.value}</dd>
             </div>
