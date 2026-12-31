@@ -6,7 +6,9 @@ import { useState } from "react";
 function needsDirectLoad(src: string) {
   try {
     const { hostname } = new URL(src);
-    // Art Institute IIIF blocks Next's image optimizer (non-browser UA → 403).
+    // Art Institute IIIF blocks Next's image optimizer (non-browser UA → 403)
+    // and requests that carry another site's referrer, though its API docs
+    // welcome hotlinking.
     return hostname === "www.artic.edu" || hostname === "artic.edu";
   } catch {
     return false;
@@ -43,11 +45,14 @@ export function OrnamentImage({
     );
   }
 
+  const direct = needsDirectLoad(src);
+
   return (
     <Image
       src={src}
       alt={alt}
-      unoptimized={needsDirectLoad(src)}
+      unoptimized={direct}
+      referrerPolicy={direct ? "no-referrer" : undefined}
       onError={(event) => { setFailedSrc(src); onError?.(event); }}
       className={[blendClass, className].filter(Boolean).join(" ")}
       {...props}
