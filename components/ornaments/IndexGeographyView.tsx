@@ -75,6 +75,22 @@ function GeographyPanel({
   }
   const cameraAnimation = useRef<{ stop: () => void } | null>(null);
   useEffect(() => () => cameraAnimation.current?.stop(), []);
+  const layoutRef = useRef<HTMLDivElement>(null);
+  // The map fills the rest of the viewport, so track how far down the page it starts.
+  useEffect(() => {
+    const layout = layoutRef.current;
+    if (!layout) return;
+    const measure = () => layout.style.setProperty("--geo-top", `${layout.getBoundingClientRect().top + window.scrollY}px`);
+    measure();
+    const head = layout.closest(".ornament-index")?.firstElementChild;
+    const observer = new ResizeObserver(measure);
+    if (head) observer.observe(head);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
   const pointers = useRef(new Map<number, { point: GeographyPoint; target: Element }>());
   const drag = useRef<{ point: GeographyPoint; camera: GeographyCamera; radius: number; target: Element; moved: boolean } | null>(null);
   const pinch = useRef<{ camera: GeographyCamera; geometry: GeographyPinch } | null>(null);
@@ -299,7 +315,7 @@ function GeographyPanel({
 
   return (
     <section className="ornament-geography" aria-label="Ornament origins" data-testid="geography-view" data-mode={mode} data-zoom={zoom.toFixed(3)}>
-      <div className={`ornament-geo-layout${selectedGroup ? " is-open" : ""}`}>
+      <div ref={layoutRef} className={`ornament-geo-layout${selectedGroup ? " is-open" : ""}`}>
         <div className="ornament-geo-atlas">
           <div className="ornament-geo-canvas" ref={canvasRef}
             onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerEnd}

@@ -47,6 +47,9 @@
   .ornament-geo-controls { left: 1.25rem; bottom: 1rem; }
   .ornament-geo-credit { right: 1.25rem; bottom: 1rem; }
 }
+@media (min-width: 768px) {
+  .ornament-index-page .ornament-geo-layout { height: max(480px, calc(100svh - var(--geo-top, 8rem))); }
+}
 @media (max-width: 767px) {
   .ornament-geo-layout.is-open { grid-template-columns: minmax(0, 1fr); }
 }
