@@ -120,6 +120,14 @@ export function SpecimenDetail({ figure }: { figure: OrnamentFigure }) {
 
   return (
     <article className="ornament-panel-detail" data-testid={`specimen-detail-${source.id}`}>
+      <header className="ornament-panel-head">
+        <h2 className="ornament-panel-heading">{source.title}</h2>
+        {source.url ? (
+          <a href={source.url} target="_blank" rel="noreferrer" className="ornament-panel-link">
+            View object at {source.type || "source"} →
+          </a>
+        ) : null}
+      </header>
       <div className="ornament-panel-image">
         {source.imageUrl ? (
           <OrnamentImage
@@ -132,22 +140,14 @@ export function SpecimenDetail({ figure }: { figure: OrnamentFigure }) {
           />
         ) : null}
       </div>
-      <div className="ornament-panel-text">
-        <h2 className="ornament-panel-heading">{source.title}</h2>
-        <dl className="ornament-panel-meta">
-          {meta.map((entry) => (
-            <div key={entry.label} className={entry.label === "By" ? "is-wide" : undefined}>
-              <dt>{entry.label}</dt>
-              <dd>{entry.value}</dd>
-            </div>
-          ))}
-        </dl>
-        {source.url ? (
-          <a href={source.url} target="_blank" rel="noreferrer" className="ornament-panel-link">
-            View object at {source.type || "source"} →
-          </a>
-        ) : null}
-      </div>
+      <dl className="ornament-panel-meta">
+        {meta.map((entry) => (
+          <div key={entry.label} className={entry.label === "By" ? "is-wide" : undefined}>
+            <dt>{entry.label}</dt>
+            <dd>{entry.value}</dd>
+          </div>
+        ))}
+      </dl>
     </article>
   );
 }
