@@ -4,7 +4,7 @@ A small research system that takes a natural-language question, routes sub-quest
 
 It lives in the `ornament-catalog` repo as a standalone package: run every command from `research-agent/`. The catalog's site build, lint and type check ignore this folder. Research output stays here (`runs/` is gitignored) and never writes to the catalog or Notion; a later export step will produce candidate rows for review.
 
-Status: milestone 2 of 7 (scaffold plus the OpenAlex adapter). The loc.gov and arXiv adapters, pipeline stages, and the CLI follow.
+Status: milestone 2 of 8 (scaffold plus the OpenAlex adapter). The plan was revised around the catalog's museum holdings: catalog museum adapters come next, then comparison museums, digitized books and newspapers, the pipeline stages, and the CLI with a catalog review export. See [`docs/milestones.md`](docs/milestones.md).
 
 ## Setup
 
