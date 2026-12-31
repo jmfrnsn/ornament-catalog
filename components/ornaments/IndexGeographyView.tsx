@@ -12,6 +12,8 @@ import type { OrnamentFigure } from "@/lib/ornaments/figure-catalog";
 import { geographicDisplayMode, groupFigureOrigins, type OriginGroup } from "@/lib/ornaments/geography";
 import { createGeographyLabelLayout, geographyLabelConnector, projectGeographyLabels } from "@/lib/ornaments/geography-labels";
 import { geographyPinch, pinchGeographyCamera, rotateGeographyByPixels, type GeographyCamera, type GeographyPinch, type GeographyPoint } from "@/lib/ornaments/geography-camera";
+import { OrnamentImage } from "./OrnamentImage";
+import { SpecimenDetail, SpecimenPanel } from "./SpecimenPanel";
 import "./geography.css";
 
 const topology = world as unknown as Topology<{ countries: GeometryCollection<{ name: string }> }>;
@@ -62,6 +64,7 @@ function GeographyPanel({
   const canvasRef = useRef<HTMLDivElement>(null);
   const inView = useInView(canvasRef, { amount: .15 });
   const [selectedCode, setSelectedCode] = useState<string | null>(null);
+  const [openItemId, setOpenItemId] = useState<string | null>(null);
   const [camera, setCamera] = useState<GeographyCamera>({ rotation: BASE_ROTATION, zoom: 1, pan: [0, 0] });
   const { rotation, zoom, pan } = camera;
   // Synchronous snapshots keep sequential touch events from reading stale React state.
@@ -72,6 +75,22 @@ function GeographyPanel({
   }
   const cameraAnimation = useRef<{ stop: () => void } | null>(null);
   useEffect(() => () => cameraAnimation.current?.stop(), []);
+  const layoutRef = useRef<HTMLDivElement>(null);
+  // The map fills the rest of the viewport, so track how far down the page it starts.
+  useEffect(() => {
+    const layout = layoutRef.current;
+    if (!layout) return;
+    const measure = () => layout.style.setProperty("--geo-top", `${layout.getBoundingClientRect().top + window.scrollY}px`);
+    measure();
+    const head = layout.closest(".ornament-index")?.firstElementChild;
+    const observer = new ResizeObserver(measure);
+    if (head) observer.observe(head);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
   const pointers = useRef(new Map<number, { point: GeographyPoint; target: Element }>());
   const drag = useRef<{ point: GeographyPoint; camera: GeographyCamera; radius: number; target: Element; moved: boolean } | null>(null);
   const pinch = useRef<{ camera: GeographyCamera; geometry: GeographyPinch } | null>(null);
@@ -153,6 +172,7 @@ function GeographyPanel({
 
   function chooseRegion(group: OriginGroup) {
     setSelectedCode(group.region.code);
+    setOpenItemId(null);
     const targetRotation: [number, number] = [-group.region.coordinates[0], -group.region.coordinates[1]];
     const base = isGlobe
       ? geoOrthographic().rotate(targetRotation).translate([WIDTH / 2, HEIGHT / 2]).scale(Math.min(WIDTH, HEIGHT) * .43)
@@ -174,6 +194,14 @@ function GeographyPanel({
   function resetView() {
     moveCamera(BASE_ROTATION, 1, [0, 0]);
     setSelectedCode(null);
+    setOpenItemId(null);
+  }
+
+  const selectedGroup = groups.find((group) => group.region.code === selectedCode) ?? null;
+  const openItem = selectedGroup?.items.find((item) => item.figure.source.id === openItemId) ?? null;
+  function closePanel() {
+    setSelectedCode(null);
+    setOpenItemId(null);
   }
 
   function changeZoom(delta: number) {
@@ -287,7 +315,7 @@ function GeographyPanel({
 
   return (
     <section className="ornament-geography" aria-label="Ornament origins" data-testid="geography-view" data-mode={mode} data-zoom={zoom.toFixed(3)}>
-      <div className="ornament-geo-layout">
+      <div ref={layoutRef} className={`ornament-geo-layout${selectedGroup ? " is-open" : ""}`}>
         <div className="ornament-geo-atlas">
           <div className="ornament-geo-canvas" ref={canvasRef}
             onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerEnd}
@@ -385,6 +413,35 @@ function GeographyPanel({
           </div>
         </div>
 
+        {selectedGroup ? (
+          <SpecimenPanel
+            label={`${selectedGroup.region.name}, ${selectedGroup.items.length} ${selectedGroup.items.length === 1 ? "specimen" : "specimens"}`}
+            onClose={closePanel}
+            onBack={openItem ? () => setOpenItemId(null) : undefined}
+            backLabel={selectedGroup.region.name}
+          >
+            {openItem ? (
+              <SpecimenDetail figure={openItem.figure} />
+            ) : (
+              <ul className="ornament-panel-rows" data-testid={`region-items-${selectedGroup.region.code}`}>
+                {selectedGroup.items.map(({ figure }, index) => (
+                  <li key={figure.source.id}>
+                    <button type="button" className="ornament-panel-row" onClick={() => setOpenItemId(figure.source.id)}>
+                      <span className="ornament-index-list-num">{index + 1}</span>
+                      <span className="ornament-index-list-thumb">
+                        {figure.source.imageUrl ? (
+                          <OrnamentImage src={figure.source.imageUrl} alt="" fill sizes="40px" className="object-contain" />
+                        ) : null}
+                      </span>
+                      <span className="ornament-index-list-meta">{figure.source.year?.trim() || "n.d."}</span>
+                      <span className="ornament-index-list-meta">{figure.source.creator?.trim().replace(/^Anonymous,\s*/i, "") || "Unknown"}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </SpecimenPanel>
+        ) : null}
       </div>
     </section>
   );

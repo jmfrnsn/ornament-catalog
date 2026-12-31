@@ -6,6 +6,7 @@ import { motion } from "motion/react";
 
 import { ArchiveSourceButton } from "@/components/ornaments/ArchiveSourceButton";
 import { OrnamentImage } from "@/components/ornaments/OrnamentImage";
+import { isPlainClick, SpecimenDetail, SpecimenPanel } from "@/components/ornaments/SpecimenPanel";
 import {
   SlidingHighlightList,
   useSlidingHighlight,
@@ -18,6 +19,8 @@ type IndexListViewProps = {
   onArchiveChange: (sourceId: string, nextArchived: boolean) => void;
   reduceMotion?: boolean;
   embed?: boolean;
+  openId: string | null;
+  onOpen: (sourceId: string | null) => void;
 };
 
 function sourceHref(sourceId: string, embed: boolean) {
@@ -40,66 +43,23 @@ function cellText(value: string | null | undefined) {
   return trimmed ? trimmed : "—";
 }
 
-const ROMAN = [
-  "I",
-  "II",
-  "III",
-  "IV",
-  "V",
-  "VI",
-  "VII",
-  "VIII",
-  "IX",
-  "X",
-  "XI",
-  "XII",
-  "XIII",
-  "XIV",
-  "XV",
-  "XVI",
-  "XVII",
-  "XVIII",
-  "XIX",
-  "XX",
-  "XXI",
-  "XXII",
-  "XXIII",
-  "XXIV",
-  "XXV",
-  "XXVI",
-  "XXVII",
-  "XXVIII",
-  "XXIX",
-  "XXX",
-  "XXXI",
-  "XXXII",
-  "XXXIII",
-  "XXXIV",
-  "XXXV",
-  "XXXVI",
-  "XXXVII",
-  "XXXVIII",
-  "XXXIX",
-  "XL",
-] as const;
-
-function toRoman(index: number) {
-  return ROMAN[index] ?? String(index + 1);
-}
-
 function IndexListRow({
   figure,
   index,
   selected,
+  open,
   isAdmin,
   reduceMotion,
   embed,
   onActivate,
+  onOpen,
   onArchiveChange,
 }: {
   figure: OrnamentFigure;
   index: number;
   selected: boolean;
+  open: boolean;
+  onOpen: () => void;
   isAdmin: boolean;
   reduceMotion: boolean;
   embed: boolean;
@@ -128,19 +88,24 @@ function IndexListRow({
       }}
       className={`ornament-index-list-row group relative ${
         selected ? "is-active" : ""
-      }`}
+      }${open ? " is-open" : ""}`}
     >
       <Link
         ref={linkRef}
         href={sourceHref(figure.source.id, embed)}
         className="ornament-index-list-link relative z-[1] origin-center transition-transform duration-150 ease-out active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100"
-        aria-current={selected ? "true" : undefined}
+        aria-current={open ? "true" : undefined}
         aria-label={figure.source.title}
         onMouseEnter={activate}
         onFocus={activate}
+        onClick={(event) => {
+          if (!isPlainClick(event)) return;
+          event.preventDefault();
+          onOpen();
+        }}
       >
         <span className="ornament-index-list-lead">
-          <span className="ornament-index-list-num">{toRoman(index)}</span>
+          <span className="ornament-index-list-num">{index + 1}</span>
           <span className="ornament-index-list-thumb">
             {figure.source.imageUrl ? (
               <OrnamentImage
@@ -188,6 +153,8 @@ export function IndexListView({
   onArchiveChange,
   reduceMotion = false,
   embed = false,
+  openId,
+  onOpen,
 }: IndexListViewProps) {
   const [activeId, setActiveId] = useState<string | null>(
     figures[0]?.source.id ?? null,
@@ -205,10 +172,11 @@ export function IndexListView({
 
   const active =
     figures.find((figure) => figure.source.id === activeId) ?? figures[0] ?? null;
+  const opened = figures.find((figure) => figure.source.id === openId) ?? null;
 
   return (
     <div className="ornament-index-list">
-      <div className="ornament-index-list-frame">
+      <div className={`ornament-index-list-frame${opened ? " is-open" : ""}`}>
         <div className="ornament-index-list-main">
           <div className="ornament-index-list-cols" aria-hidden="true">
             <span />
@@ -224,43 +192,52 @@ export function IndexListView({
                 figure={figure}
                 index={index}
                 selected={figure.source.id === active?.source.id}
+                open={figure.source.id === opened?.source.id}
                 isAdmin={isAdmin}
                 reduceMotion={reduceMotion}
                 embed={embed}
                 onActivate={() => setActiveId(figure.source.id)}
+                onOpen={() => onOpen(opened?.source.id === figure.source.id ? null : figure.source.id)}
                 onArchiveChange={onArchiveChange}
               />
             ))}
           </SlidingHighlightList>
         </div>
 
-        <aside className="ornament-index-list-preview" aria-live="polite">
-          {active ? (
-            <Link
-              href={sourceHref(active.source.id, embed)}
-              className="ornament-index-list-preview-inner"
-            >
-              <div className="relative min-h-0 flex-1">
-                {active.source.imageUrl ? (
-                  <OrnamentImage
-                    src={active.source.imageUrl}
-                    alt={active.source.title}
-                    fill
-                    sizes="(max-width: 1024px) 40vw, 28vw"
-                    className="object-contain"
-                  />
-                ) : (
-                  <div className="flex h-full items-center justify-center font-mono text-[11px] text-ink/80">
-                    —
-                  </div>
-                )}
-              </div>
-              <p className="mt-4 shrink-0 font-mono text-[11px] font-light uppercase tracking-[0.08em] text-ink/80">
-                {active.source.year?.trim() || "—"}
-              </p>
-            </Link>
-          ) : null}
-        </aside>
+        {opened ? (
+          <SpecimenPanel label="Specimen" onClose={() => onOpen(null)}>
+            <SpecimenDetail figure={opened} />
+          </SpecimenPanel>
+        ) : (
+          <aside className="ornament-index-list-preview" aria-live="polite">
+            {active ? (
+              <Link
+                href={sourceHref(active.source.id, embed)}
+                className="ornament-index-list-preview-inner"
+                onClick={(event) => {
+                  if (!isPlainClick(event)) return;
+                  event.preventDefault();
+                  onOpen(active.source.id);
+                }}
+              >
+                <div className="relative min-h-0 flex-1">
+                  {active.source.imageUrl ? (
+                    <OrnamentImage
+                      src={active.source.imageUrl}
+                      alt={active.source.title}
+                      fill
+                      sizes="(max-width: 1024px) 40vw, 28vw"
+                      className="object-contain"
+                    />
+                  ) : null}
+                </div>
+                <p className="mt-4 shrink-0 font-mono text-[11px] font-light uppercase tracking-[0.08em] text-ink/80">
+                  {active.source.year?.trim() || "—"}
+                </p>
+              </Link>
+            ) : null}
+          </aside>
+        )}
       </div>
     </div>
   );
