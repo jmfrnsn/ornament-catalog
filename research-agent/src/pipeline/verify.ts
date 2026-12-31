@@ -137,7 +137,7 @@ async function llmVerdicts(llm: LlmClient, batch: Checked[], passages: ReadonlyM
   return new Map();
 }
 
-export async function verifyClaims(llm: LlmClient, drafts: DraftClaim[], passages: ReadonlyMap<string, Passage>, runId: string = randomUUID()): Promise<{ claims: Claim[]; gaps: Gap[] }> {
+export async function verifyClaims(llm: LlmClient | null, drafts: DraftClaim[], passages: ReadonlyMap<string, Passage>, runId: string = randomUUID()): Promise<{ claims: Claim[]; gaps: Gap[] }> {
   const gaps: Gap[] = [];
   const checked: Checked[] = [];
   for (const d of drafts) {
@@ -151,6 +151,11 @@ export async function verifyClaims(llm: LlmClient, drafts: DraftClaim[], passage
   for (const c of checked) byRecord.set(c.draft.record_id, [...(byRecord.get(c.draft.record_id) ?? []), c]);
   const kept: Checked[] = [];
   for (const batch of byRecord.values()) {
+    // Without a model, rule claims keep the result of the code checks above.
+    if (!llm) {
+      kept.push(...batch);
+      continue;
+    }
     const verdicts = await llmVerdicts(llm, batch, passages);
     batch.forEach((c, i) => {
       const v = verdicts.get(i);

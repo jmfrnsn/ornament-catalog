@@ -204,7 +204,7 @@ export type Plan = z.infer<typeof Plan>;
 
 /** Something the run could not cover. Reported in the Gaps section, never hidden. */
 export const Gap = z.object({
-  kind: z.enum(["source_error", "manual_import", "no_results", "thin_evidence", "dropped_claim", "unsupported_field"]),
+  kind: z.enum(["source_error", "manual_import", "no_results", "thin_evidence", "dropped_claim", "unsupported_field", "needs_model"]),
   message: z.string().min(1),
   source_id: z.string().optional(),
   sub_question_id: z.string().optional(),

@@ -4,6 +4,7 @@
 import type { Catalog } from "../catalog/catalog.js";
 import { museumRef } from "../catalog/catalog.js";
 import type { Claim, SourceRecord } from "../schemas.js";
+import { INSTITUTION } from "../pipeline/rules.js";
 import type { RunResult } from "../pipeline/run.js";
 
 /**
@@ -47,13 +48,6 @@ export function countryFor(place: string): (typeof COUNTRIES)[number] | undefine
   return COUNTRIES.find((c) => words.some((w) => c.aliases.includes(w)));
 }
 
-const INSTITUTION: Record<string, string> = {
-  met: "The Met",
-  artic: "Art Institute of Chicago",
-  cleveland: "Cleveland Museum of Art",
-  vam: "Victoria and Albert Museum",
-  rijksmuseum: "Rijksmuseum",
-};
 
 function firstYear(r: SourceRecord): number | undefined {
   const d = r.date;

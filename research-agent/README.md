@@ -4,7 +4,7 @@ A small research system that takes a natural-language question, routes sub-quest
 
 It lives in the `ornament-catalog` repo as a standalone package: run every command from `research-agent/`. The catalog's site build, lint and type check ignore this folder. Research output stays here (`runs/` is gitignored) and never writes to the catalog or Notion. A `--source` run also writes a review file of proposed catalog changes, which a person applies by hand or not at all.
 
-Status: milestone 8 of 8, all done: adapters for OpenAlex, five museums and three archives, then planning, retrieval, dedupe, extraction, verification, synthesis and conflicts, then the full CLI, storage and the catalog review export. See [`docs/milestones.md`](docs/milestones.md).
+Status: milestone 8 of 8, all done, plus a no-key mode for catalog entries: adapters for OpenAlex, five museums and three archives, then planning, retrieval, dedupe, extraction, verification, synthesis and conflicts, then the full CLI, storage and the catalog review export. See [`docs/milestones.md`](docs/milestones.md).
 
 ## Setup
 
@@ -131,9 +131,24 @@ A live run of the plan above (December 2026) took about a minute: 62 records fro
 
 Migration `20270103000000_pipeline_fields.sql` adds the claim fields, the `place` and `basis` conflict dimensions, and `findings` and `gaps` tables.
 
+## No-key mode
+
+`LLM_PROVIDER=none` is the default, so catalog entries can be researched with no API keys at all. `src/pipeline/rules.ts` replaces the model steps:
+
+- Only the five museums are searched, because their records are structured fields. Archives and OpenAlex return free text that needs a model to read, so those sub-questions get a `needs_model` gap instead (migration `20270104000000_needs_model_gap.sql`).
+- Each claim is one museum field, quoted exactly and named: `The Met gives the date as "1540 after" (field: objectDate)`. Per museum: the Met's `objectDate` and `constituents` (a role or name with "after" becomes a design source), the V&A's `productionDates`, `placesOfOrigin` (place made, or place published when the association says Published) and `artistMakerPerson`, Chicago's `date_display` and the first line of `artist_display`, Cleveland's `creation_date` and `creators`, and the Rijksmuseum's English `timespan` and `produced_by` parts.
+- The Met's city and country and Chicago's `place_of_origin` are kept as "other" and never treated as a place of production, so they never produce an `origins.json` proposal. Cleveland's culture field (a nationality) is not read at all.
+- Without a model nothing else checks relevance, so a search result is read only when its title shares at least two content words with the search or with the catalog entry's own title. Skipped results are counted in a gap.
+- Verification still runs every exact-quote and claim-type check; only model grading is skipped. There are no summary lines, and conflicts still compare structured values.
+- A free-text question needs a model and is refused with a pointer to `--source`.
+
+Live check (December 30, 2026, no keys): the Victory grotesque entry (`160f6196-...`, Met 407178) took about 6 seconds and returned 22 claims from 6 records: the object itself, its sister sheet at the Met (407177, same "After Cornelis Massys" and "1540 after"), three Cornelis Bos grotesque panels at the Met, and a Floris design at the V&A. No conflicts, three proposed notes, no origins. The Paul Flindt "Ornamental design" entry at Chicago returned 15 claims from 5 Chicago ornament designs.
+
+To get model extraction, synthesis and archive reading, set `LLM_PROVIDER` to `openai` or `anthropic` with a key. Any OpenAI-compatible endpoint works through `LLM_BASE_URL`, including Google's free Gemini tier (`https://generativelanguage.googleapis.com/v1beta/openai/`).
+
 ## Running it
 
-Set `CONTACT_EMAIL`, `LLM_PROVIDER`, `LLM_MODEL` and `LLM_API_KEY` in `.env`, then:
+Set `CONTACT_EMAIL` in `.env` (and `LLM_PROVIDER`, `LLM_MODEL` and `LLM_API_KEY` for model mode), then:
 
 ```sh
 npm run cli -- "How did newspapers describe early silent-film audiences?"
@@ -169,7 +184,8 @@ The planner, retrieval, dedupe, extraction, verification and report pick it up f
 
 ## Known limitations
 
-- Live runs need an LLM key. Without one, only `--dry-run` works end to end; the tests cover the rest with a scripted model and recorded responses.
+- Without a key, only catalog entries can be researched, only museums are read, and there are no summaries. Model mode is covered by tests with a scripted model and recorded responses, but has not been run live.
+- No-key results are museum fields as stated. The title filter can still let a loosely related object through (a Mexican jar matched "Floral Designs and Floral Bands"); judging relevance is the reader's call.
 - Claim quality depends on the model. Verification guarantees that every quote is exact and that claim types are honest about places, but it cannot catch a claim that quotes real text and still misreads it. That is the reader's call, by design.
 - Conflicts compare structured values (dates, makers, places). Two sources that disagree only in prose are caught only if the synthesis step lists them as interpretation conflicts.
 - Museum searches are keyword searches, so results for anonymous prints are loose. Only records that mention a search term are read, capped by `MAX_RECORDS_PER_RUN`.

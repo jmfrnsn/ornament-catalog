@@ -77,13 +77,20 @@ export function planMarkdown(plan: Plan, registry: AdapterRegistry): string {
   return lines.join("\n") + "\n";
 }
 
+/** The injected model, the configured one, or null for the no-key mode. */
+function modelFor(deps: CliDeps): LlmClient | null {
+  if (deps.llm) return deps.llm;
+  return deps.config.LLM_PROVIDER === "none" ? null : createLlm(deps.config);
+}
+
 function catalogFor(deps: CliDeps): Catalog {
   return deps.catalog ?? loadCatalog(resolve(deps.config.CATALOG_DIR));
 }
 
 export async function makePlan(args: CliArgs, registry: AdapterRegistry, deps: CliDeps): Promise<Plan> {
   if (args.sourceId) return planFromSource(catalogFor(deps), args.sourceId, registry);
-  const llm = deps.llm ?? createLlm(deps.config);
+  const llm = modelFor(deps);
+  if (!llm) throw new Error('Open questions need an AI model. Set LLM_PROVIDER, LLM_MODEL and LLM_API_KEY in .env, or research a catalog entry with --source <id>, which works without one.');
   return planFromQuestion(llm, args.question!, registry);
 }
 
@@ -95,8 +102,7 @@ export async function runCli(argv: string[], deps: CliDeps): Promise<number> {
     deps.write(planMarkdown(plan, registry));
     return 0;
   }
-  const llm = deps.llm ?? createLlm(deps.config);
-  const result = await runPipeline({ plan, registry, llm, config: deps.config });
+  const result = await runPipeline({ plan, registry, llm: modelFor(deps), config: deps.config });
   deps.write(renderReport(result));
 
   const status = deps.status ?? deps.write;

@@ -8,7 +8,7 @@ describe("config", () => {
     const cfg = parseConfig(base);
     expect(cfg.HTTP_MAX_RETRIES).toBe(4);
     expect(cfg.CACHE_TTL_HOURS).toBe(168);
-    expect(cfg.LLM_PROVIDER).toBe("mock");
+    expect(cfg.LLM_PROVIDER).toBe("none");
     expect(cfg.OPENALEX_MAILTO).toBeUndefined();
   });
 
