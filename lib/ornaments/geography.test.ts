@@ -8,24 +8,30 @@ import type { ExportedOrnamentSource } from "./sources-export";
 
 const sources = snapshot.sources as ExportedOrnamentSource[];
 const active = toOrnamentFigures(sources.filter((source) => source.notionStatus === "Active"));
+const researched = new Map(attributions.map((entry) => [entry.id, entry]));
 
-test("all currently active specimens have supported, source-linked regional attributions", () => {
+test("all currently active specimens are researched, and placed ones are source-linked", () => {
   const { groups, unplaced } = groupFigureOrigins(active);
-  assert.equal(unplaced.length, 0);
-  assert.equal(groups.reduce((total, group) => total + group.items.length, 0), active.length);
-  assert.equal(groups.length, 6);
+  assert.equal(groups.reduce((total, group) => total + group.items.length, 0) + unplaced.length, active.length);
+  assert.ok(groups.length >= 6);
   for (const figure of active) {
     const item = locateFigure(figure);
-    assert.ok(item.attribution?.evidenceUrl.startsWith("https://"));
-    assert.ok(item.attribution?.basis);
-    assert.ok(item.attribution?.note);
+    const record = item.attribution ?? researched.get(figure.source.id);
+    assert.ok(record, `no origin research for ${figure.source.id}`);
+    assert.ok(record.evidenceUrl.startsWith("https://"));
+    assert.ok(record.basis);
+    assert.ok(record.note);
+  }
+  // Unplaced specimens must be ones researched and found to state no supported country.
+  for (const { figure } of unplaced) {
+    assert.equal(researched.get(figure.source.id)?.countryCode, "");
   }
 });
 
 test("a global selection uses a globe; Europe-only eras use a map", () => {
   const { groups } = groupFigureOrigins(active);
   assert.equal(geographicDisplayMode(groups), "globe");
-  assert.equal(geographicDisplayMode(groups.filter((group) => group.region.code !== "156")), "map");
+  assert.equal(geographicDisplayMode(groups.filter((group) => !["156", "392", "840", "643"].includes(group.region.code))), "map");
   assert.equal(geographicDisplayMode(groups.slice(0, 1)), "map");
   assert.equal(geographicDisplayMode([]), "map");
   const renaissance = active.filter((figure) => /renaissance/i.test(figure.source.era));
@@ -46,7 +52,7 @@ test("unknown origins remain visible and are not inferred from artist names or s
   };
   assert.equal(locateFigure(unknown).region, null);
   const result = groupFigureOrigins([...active, unknown]);
-  assert.equal(result.unplaced[0].figure.source.id, "new-record");
+  assert.ok(result.unplaced.some((item) => item.figure.source.id === "new-record"));
   assert.equal(result.groups.flatMap((group) => group.items).length + result.unplaced.length, active.length + 1);
 });
 
