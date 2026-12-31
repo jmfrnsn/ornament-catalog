@@ -65,6 +65,22 @@ export async function createSource(input: SourceCreateInput) {
   return getDb().insert(sources).values(record).returning().get();
 }
 
+// Inserts a source exactly as exported, unless one with the same ID or Notion page already exists.
+export async function restoreSource(record: NewSource) {
+  const db = getDb();
+  const byId = db.select().from(sources).where(eq(sources.id, record.id)).get();
+  const byPage = record.notionPageId
+    ? db.select().from(sources).where(eq(sources.notionPageId, record.notionPageId)).get()
+    : undefined;
+
+  if (byId || byPage) {
+    return false;
+  }
+
+  db.insert(sources).values(record).run();
+  return true;
+}
+
 function notionSourcePayloadMatches(
   existing: Source,
   input: SourceCreateInput & { notionPageId: string; archivedAt?: string | null },

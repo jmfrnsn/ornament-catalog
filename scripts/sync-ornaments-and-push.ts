@@ -1,6 +1,6 @@
 import { loadEnvConfig } from "@next/env";
 import { execFileSync } from "node:child_process";
-import { DEFAULT_ORNAMENT_EXPORT_PATH, writeOrnamentSourcesExport } from "../lib/ornaments/export";
+import { DEFAULT_ORNAMENT_EXPORT_PATH, seedSourcesFromExport, writeOrnamentSourcesExport } from "../lib/ornaments/export";
 import { syncNotionOrnamentSources } from "../lib/ornaments/notion-sync";
 
 loadEnvConfig(process.cwd());
@@ -60,10 +60,10 @@ function getCurrentBranch() {
 
 async function main() {
   const options = parseOptions();
+  const exportTarget = process.env.ORNAMENT_EXPORT_PATH ?? DEFAULT_ORNAMENT_EXPORT_PATH;
+  const seed = await seedSourcesFromExport(exportTarget);
   const sync = await syncNotionOrnamentSources();
-  const { exportPath, snapshot } = await writeOrnamentSourcesExport(
-    process.env.ORNAMENT_EXPORT_PATH ?? DEFAULT_ORNAMENT_EXPORT_PATH,
-  );
+  const { exportPath, snapshot } = await writeOrnamentSourcesExport(exportTarget);
   const statusLines = getExportStatus(exportPath);
 
   if (hasMergeConflict(statusLines)) {
@@ -74,6 +74,7 @@ async function main() {
     ok: true,
     dryRun: options.dryRun,
     noPush: options.noPush,
+    seed,
     sync: {
       scanned: sync.scanned,
       upserted: sync.upserted.length,
