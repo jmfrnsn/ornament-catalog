@@ -29,6 +29,14 @@ test("listExportedSources defaults to active sources", () => {
   assert.ok(active.every((source) => source.notionStatus === "Active"));
 });
 
+test("withImage leaves out sources that have no image", () => {
+  const all = listExportedSources();
+  const withImage = listExportedSources({ withImage: true });
+  assert.ok(withImage.length > 0);
+  assert.ok(withImage.every((source) => Boolean(source.imageUrl)));
+  assert.equal(withImage.length, all.filter((source) => source.imageUrl).length);
+});
+
 test("getExportedSource returns a known source by id", () => {
   const first = listExportedSources({ view: "all" })[0];
   assert.ok(first);
