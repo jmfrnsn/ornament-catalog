@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "counts": {
     "total": 199,
-    "active": 155,
-    "archived": 44
+    "active": 150,
+    "archived": 49
   },
   "sources": [
     {
@@ -1440,11 +1440,11 @@
       "url": "https://www.rijksmuseum.nl/nl/collectie/object/RP-T-1940-620--d6ee53b1c8653ab214e9816576a8d0e3",
       "imageUrl": "https://iiif.micr.io/exqAG/full/max/0/default.jpg",
       "status": "to_read",
-      "notionStatus": "Active",
-      "archivedAt": null,
+      "notionStatus": "Archived",
+      "archivedAt": "2026-12-31T18:37:16.729Z",
       "notes": "",
       "createdAt": "2026-12-31T07:22:15.096Z",
-      "updatedAt": "2026-12-31T07:22:15.096Z"
+      "updatedAt": "2026-12-31T18:37:16.729Z"
     },
     {
       "id": "8aabb707-ad43-445b-a7bf-2e9f47898173",
@@ -1530,11 +1530,11 @@
       "url": "https://www.metmuseum.org/art/collection/search/922340",
       "imageUrl": "https://images.metmuseum.org/CRDImages/dp/web-large/DP-39434-001.jpg",
       "status": "to_read",
-      "notionStatus": "Active",
-      "archivedAt": null,
+      "notionStatus": "Archived",
+      "archivedAt": "2026-12-31T18:37:17.016Z",
       "notes": "",
       "createdAt": "2026-12-31T07:22:15.335Z",
-      "updatedAt": "2026-12-31T07:22:15.335Z"
+      "updatedAt": "2026-12-31T18:37:17.016Z"
     },
     {
       "id": "447b6ad0-9d47-4e73-a02d-81ed56f464b5",
@@ -1692,11 +1692,11 @@
       "url": "https://www.metmuseum.org/art/collection/search/424935",
       "imageUrl": "https://images.metmuseum.org/CRDImages/dp/web-large/DP837202.jpg",
       "status": "to_read",
-      "notionStatus": "Active",
-      "archivedAt": null,
+      "notionStatus": "Archived",
+      "archivedAt": "2026-12-31T18:37:17.017Z",
       "notes": "",
       "createdAt": "2026-12-31T07:22:15.335Z",
-      "updatedAt": "2026-12-31T07:22:15.335Z"
+      "updatedAt": "2026-12-31T18:37:17.017Z"
     },
     {
       "id": "a995ecbf-61b3-49ea-b976-eac16ce0e4c9",
@@ -2412,11 +2412,11 @@
       "url": "https://www.metmuseum.org/art/collection/search/389380",
       "imageUrl": "https://images.metmuseum.org/CRDImages/dp/web-large/DP802606.jpg",
       "status": "to_read",
-      "notionStatus": "Active",
-      "archivedAt": null,
+      "notionStatus": "Archived",
+      "archivedAt": "2026-12-31T18:37:17.019Z",
       "notes": "",
       "createdAt": "2026-12-31T07:22:15.358Z",
-      "updatedAt": "2026-12-31T07:22:15.358Z"
+      "updatedAt": "2026-12-31T18:37:17.019Z"
     },
     {
       "id": "231abcc2-5f66-4e39-94a0-1a0ec4bb1175",
@@ -3258,11 +3258,11 @@
       "url": "https://www.metmuseum.org/art/collection/search/337566",
       "imageUrl": "https://images.metmuseum.org/CRDImages/dp/web-large/DP800650.jpg",
       "status": "to_read",
-      "notionStatus": "Active",
-      "archivedAt": null,
+      "notionStatus": "Archived",
+      "archivedAt": "2026-12-31T18:37:17.021Z",
       "notes": "",
       "createdAt": "2026-12-31T07:22:15.361Z",
-      "updatedAt": "2026-12-31T07:22:15.361Z"
+      "updatedAt": "2026-12-31T18:37:17.021Z"
     },
     {
       "id": "d158e832-639e-48ce-b2e0-87aa23566576",
