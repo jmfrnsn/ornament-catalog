@@ -261,7 +261,7 @@ export function IndexView({
             onClick={() => setEraFilter(null)}
             className="ornament-index-toggle"
           >
-            <span>All</span>
+            All
           </button>
           {eras.map(([raw, label]) => {
             const selected = eraFilter === raw;
@@ -274,7 +274,7 @@ export function IndexView({
                   onClick={() => setEraFilter(selected ? null : raw)}
                   className="ornament-index-toggle"
                 >
-                  <span>{label}</span>
+                  {label}
                 </button>
               </span>
             );
@@ -303,7 +303,7 @@ export function IndexView({
                   onClick={() => setDisplay(option.id)}
                   className="ornament-index-toggle"
                 >
-                  <span>{option.label}</span>
+                  {option.label}
                 </button>
               </span>
             );

@@ -408,31 +408,34 @@ body {
   .ornament-index-filters { grid-column: span 2; padding-right: 2rem; }
 }
 
-/* Filter and display toggles: the selected one reads as a filled ink tab */
+/* Filter and display toggles: selected reads as full ink with a hairline underline */
 .ornament-index-toggle {
   cursor: pointer;
   text-transform: uppercase;
   color: color-mix(in srgb, var(--ink) 80%, transparent);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
 }
-.ornament-index-toggle > span {
-  display: inline-block;
-  margin-inline: -4px;
-  padding: 1px 4px;
-  border-radius: 2px;
-  transition: background-color 150ms ease, color 150ms ease;
-}
-.ornament-index-toggle:hover > span { color: var(--ink); background: var(--highlight-cursor); }
-.ornament-index-toggle[aria-pressed="true"] > span { color: var(--paper); background: var(--ink); }
-.ornament-index-toggle:focus-visible { outline: none; }
-.ornament-index-toggle:focus-visible > span { outline: 2px solid var(--fig); outline-offset: 2px; }
+.ornament-index-toggle:hover { color: var(--ink); text-decoration-color: color-mix(in srgb, var(--ink) 35%, transparent); }
+.ornament-index-toggle[aria-pressed="true"] { color: var(--ink); text-decoration-color: var(--ink); }
 
-/* Opened specimen: list and grid rows keep a visible marker */
-.ornament-index-list-row.is-open { background: var(--highlight-cursor); }
-.ornament-index-list-row.is-open .ornament-index-list-num { color: var(--fig); }
-.ornament-index-cell.is-open { background: var(--highlight-cursor); }
+/* Opened specimen: a quiet marker on the row or cell */
+.ornament-index-list-row.is-open,
+.ornament-index-cell.is-open { background: var(--highlight); }
+.ornament-index-list-row.is-open .ornament-index-list-num { color: var(--ink); }
 
 /* Right-hand panel shared by list, grid and globe */
-.ornament-index-list-frame.is-open { --index-list-preview: min(40vw, 32rem); }
+/* An opened list item widens the panel up to the thumbnail column */
+@media (min-width: 768px) {
+  .ornament-index-list-frame.is-open { grid-template-columns: 9rem minmax(0, 1fr); }
+  .ornament-index-list-frame.is-open .ornament-index-list-cols,
+  .ornament-index-list-frame.is-open .ornament-index-list-link { grid-template-columns: minmax(0, 1fr); }
+  .ornament-index-list-frame.is-open .ornament-index-list-cols > span:not(:first-child),
+  .ornament-index-list-frame.is-open .ornament-index-list-link > span:not(:first-child) { display: none; }
+}
 .ornament-index-split { display: grid; grid-template-columns: minmax(0, 1fr); }
 .ornament-index-split.is-open { grid-template-columns: minmax(0, 1fr) min(40vw, 32rem); }
 .ornament-index-split > .ornament-panel {
@@ -473,7 +476,7 @@ body {
   color: color-mix(in srgb, var(--ink) 80%, transparent);
 }
 .ornament-panel-action:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-.ornament-panel-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.ornament-panel-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; container-type: inline-size; }
 .ornament-panel-detail { display: flex; flex-direction: column; gap: 1.5rem; padding: 1.5rem; }
 .ornament-panel-image { position: relative; flex-shrink: 0; width: 100%; height: min(44vh, 26rem); }
 .ornament-panel-text { display: flex; flex-direction: column; gap: 1.25rem; }
@@ -541,4 +544,17 @@ body {
   inset: 0;
   z-index: 49;
   background: color-mix(in srgb, var(--ink) 28%, transparent);
+}
+
+/* Wide panel: image and text side by side */
+@container (min-width: 44rem) {
+  .ornament-panel-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(16rem, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+    padding: 2rem;
+  }
+  .ornament-panel-detail .ornament-panel-image { height: min(calc(100vh - 16rem), 40rem); }
+  .ornament-panel-detail .ornament-panel-text { padding-top: 0.25rem; }
 }
