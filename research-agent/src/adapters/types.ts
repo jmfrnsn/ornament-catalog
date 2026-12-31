@@ -5,6 +5,8 @@ export interface SourceAdapter {
   kind: "scholarly" | "archival";
   search(q: SubQuery): Promise<SourceRecord[]>;
   fetchPassages?(rec: SourceRecord, terms: string[]): Promise<Passage[]>;
+  /** One record by the source's own id (a museum object number). Null when it does not exist. */
+  lookup?(externalId: string): Promise<SourceRecord | null>;
 }
 
 /**

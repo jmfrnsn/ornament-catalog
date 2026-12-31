@@ -29,6 +29,9 @@ const ConfigSchema = z.object({
     z.coerce.number().int().min(0).max(MAX_RETRIES_CEILING).default(4),
   ),
 
+  /** The ornament catalog's exported data, read only. Relative to this package. */
+  CATALOG_DIR: z.preprocess(emptyToUndefined, z.string().default("../data/ornaments")),
+
   RUNS_DIR: z.preprocess(emptyToUndefined, z.string().default("runs")),
   TOP_N_PER_SUBQUERY: z.preprocess(emptyToUndefined, z.coerce.number().int().min(1).max(50).default(5)),
   LOG_LEVEL: z.preprocess(emptyToUndefined, z.enum(["debug", "info", "warn", "error"]).default("info")),

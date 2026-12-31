@@ -15,6 +15,7 @@ export const record = {
   doi: "10.1000/xyz123",
   open_access_url: null,
   image_url: null,
+  rights: null,
   source_links: [{ source_id: "openalex", external_id: "W2001", url: "https://openalex.org/W2001" }],
   raw_metadata: {},
   retrieved_at: "2026-12-30T12:00:00.000Z",
@@ -33,6 +34,13 @@ describe("SourceRecord", () => {
     expect(() => SourceRecord.parse({ ...record, doi: "10.1000/XYZ" })).toThrow();
   });
 
+  it("keeps museum rights as stated and rejects unknown statuses", () => {
+    const rights = { status: "cc0", field: "share_license_status", value: "CC0", note: null };
+    expect(SourceRecord.parse({ ...record, rights }).rights).toEqual(rights);
+    expect(() => SourceRecord.parse({ ...record, rights: { ...rights, status: "open" } })).toThrow();
+    expect(() => SourceRecord.parse({ ...record, rights: { ...rights, value: "" } })).toThrow();
+  });
+
   it("requires at least one source link", () => {
     expect(() => SourceRecord.parse({ ...record, source_links: [] })).toThrow();
   });
@@ -49,6 +57,13 @@ describe("Passage", () => {
     is_ocr: true,
     retrieved_from: "https://www.loc.gov/resource/sn1/",
   };
+
+  it("accepts a field locator naming the quoted record field", () => {
+    const field = { ...passage, text: "1540 after", locator: { kind: "field", value: "objectDate" }, char_offsets: { start: 0, end: 10 }, is_ocr: false };
+    expect(Passage.parse(field).locator).toEqual({ kind: "field", value: "objectDate" });
+    expect(() => Passage.parse({ ...field, locator: { kind: "field", value: "" } })).toThrow();
+    expect(() => Passage.parse({ ...field, locator: { kind: "column", value: "objectDate" } })).toThrow();
+  });
 
   it("requires offsets that span exactly the verbatim text", () => {
     expect(Passage.parse(passage).is_ocr).toBe(true);

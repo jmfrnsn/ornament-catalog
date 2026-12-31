@@ -165,6 +165,7 @@ export function toSourceRecord(raw: unknown, requestUrl: string, retrievedAt: st
     doi: normalizeDoi(work.doi),
     open_access_url: oaUrl && URL.canParse(oaUrl) ? oaUrl : null,
     image_url: null,
+    rights: null,
     source_links: links,
     raw_metadata: { work: raw as Record<string, unknown>, request_url: requestUrl },
     retrieved_at: retrievedAt,

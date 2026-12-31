@@ -1,0 +1,7 @@
+{
+  "request_url": "https://collectionapi.metmuseum.org/public/collection/v1.1/search?q=grotesque+ornament&dateBegin=1500&dateEnd=1600&limit=3",
+  "recorded_at": "2026-12-31T03:03:04.421Z",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"total\":593,\"objectIDs\":[370982,337560,338721]}\n"
+}
