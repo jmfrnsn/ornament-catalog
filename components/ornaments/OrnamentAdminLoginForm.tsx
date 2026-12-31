@@ -66,7 +66,7 @@ export function OrnamentAdminLoginForm({
   if (authenticated) {
     return (
       <div className="flex max-w-sm flex-col gap-4">
-        <p className="font-serif text-base leading-relaxed text-ink/70">
+        <p className="font-serif text-base leading-relaxed text-ink/80">
           Signed in. Archive buttons are visible on each figure in the catalog.
         </p>
         <div className="flex flex-wrap gap-x-6 gap-y-2">
@@ -82,7 +82,7 @@ export function OrnamentAdminLoginForm({
               void handleLogout();
             }}
             disabled={isPending}
-            className="font-mono text-sm font-extralight uppercase tracking-[0.08em] text-ink/55 transition-colors hover:text-ink disabled:opacity-50"
+            className="font-mono text-sm font-extralight uppercase tracking-[0.08em] text-ink/80 transition-colors hover:text-ink disabled:opacity-50"
           >
             {isPending ? "Signing out…" : "Sign out"}
           </button>
@@ -97,7 +97,7 @@ export function OrnamentAdminLoginForm({
   return (
     <form onSubmit={handleLogin} className="flex max-w-sm flex-col gap-4">
       <label className="flex flex-col gap-2">
-        <span className="font-mono text-xs font-extralight uppercase tracking-[0.08em] text-ink/40">
+        <span className="font-mono text-xs font-extralight uppercase tracking-[0.08em] text-ink/80">
           Secret
         </span>
         <input

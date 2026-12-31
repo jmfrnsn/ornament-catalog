@@ -111,7 +111,7 @@ export function SourceList({ sources, embed = false }: SourceListProps) {
 
   if (figures.length === 0) {
     return (
-      <p className="text-center font-serif text-base text-ink/60">
+      <p className="text-center font-serif text-base text-ink/80">
         No ornaments yet.
       </p>
     );

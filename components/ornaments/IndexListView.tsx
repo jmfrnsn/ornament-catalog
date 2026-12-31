@@ -250,12 +250,12 @@ export function IndexListView({
                     className="object-contain"
                   />
                 ) : (
-                  <div className="flex h-full items-center justify-center font-mono text-[11px] text-ink/35">
+                  <div className="flex h-full items-center justify-center font-mono text-[11px] text-ink/80">
                     —
                   </div>
                 )}
               </div>
-              <p className="mt-4 shrink-0 font-mono text-[11px] font-light uppercase tracking-[0.08em] text-ink/55">
+              <p className="mt-4 shrink-0 font-mono text-[11px] font-light uppercase tracking-[0.08em] text-ink/80">
                 {active.source.year?.trim() || "—"}
               </p>
             </Link>

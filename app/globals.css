@@ -246,7 +246,7 @@ body {
   font-weight: 300;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--ink) 55%, transparent);
+  color: color-mix(in srgb, var(--ink) 80%, transparent);
 }
 
 .ornament-index-list-cols > span,
@@ -279,7 +279,7 @@ body {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   text-align: center;
-  color: color-mix(in srgb, var(--ink) 45%, transparent);
+  color: color-mix(in srgb, var(--ink) 80%, transparent);
 }
 
 .ornament-index-list-rows {
@@ -319,7 +319,7 @@ body {
   font-weight: 300;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--ink) 55%, transparent);
+  color: color-mix(in srgb, var(--ink) 80%, transparent);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

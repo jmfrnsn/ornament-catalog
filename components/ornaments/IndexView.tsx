@@ -13,7 +13,7 @@ import { geographicDisplayMode, groupFigureOrigins } from "@/lib/ornaments/geogr
 
 const IndexGeographyView = dynamic(
   () => import("./IndexGeographyView").then((module) => module.IndexGeographyView),
-  { loading: () => <p className="p-8 font-mono text-xs text-ink/60" role="status">Loading geographic index…</p> },
+  { loading: () => <p className="p-8 font-mono text-xs text-ink/80" role="status">Loading geographic index…</p> },
 );
 
 type IndexViewProps = {
@@ -90,7 +90,7 @@ function SpecimenCell({
                 className="object-contain transition-opacity duration-500 ease-out group-hover:opacity-90"
               />
             ) : (
-              <div className="flex h-full items-center justify-center font-serif text-xs text-ink/30">
+              <div className="flex h-full items-center justify-center font-serif text-xs text-ink/80">
                 —
               </div>
             )}
@@ -98,7 +98,7 @@ function SpecimenCell({
         </div>
 
         {year ? (
-          <p className="mt-6 text-center font-mono text-[9px] font-extralight uppercase tracking-[0.14em] text-ink/40">
+          <p className="mt-6 text-center font-mono text-[9px] font-extralight uppercase tracking-[0.14em] text-ink/80">
             {year}
           </p>
         ) : null}
@@ -207,7 +207,7 @@ export function IndexView({
           {embed ? (
             <div className="inline-flex max-w-full flex-col text-ink">
               <span>Ornament Research Catalog</span>
-              <span className="text-ink/65">
+              <span className="text-ink/80">
                 {count} {count === 1 ? "specimen" : "specimens"}
               </span>
             </div>
@@ -228,7 +228,7 @@ export function IndexView({
                   ← Home
                 </span>
               </span>
-              <span className="text-ink/65 transition-opacity duration-200 ease-out group-hover/home:opacity-0 group-focus-visible/home:opacity-0">
+              <span className="text-ink/80 transition-opacity duration-200 ease-out group-hover/home:opacity-0 group-focus-visible/home:opacity-0">
                 {count} {count === 1 ? "specimen" : "specimens"}
               </span>
             </Link>
@@ -245,7 +245,7 @@ export function IndexView({
             aria-pressed={eraFilter === null}
             onClick={() => setEraFilter(null)}
             className={`cursor-pointer uppercase transition-colors ${
-              eraFilter === null ? "text-ink" : "text-ink/55 hover:text-ink"
+              eraFilter === null ? "text-ink" : "text-ink/80 hover:text-ink"
             }`}
           >
             All
@@ -260,7 +260,7 @@ export function IndexView({
                   aria-pressed={selected}
                   onClick={() => setEraFilter(selected ? null : raw)}
                   className={`cursor-pointer uppercase transition-colors ${
-                    selected ? "text-ink" : "text-ink/55 hover:text-ink"
+                    selected ? "text-ink" : "text-ink/80 hover:text-ink"
                   }`}
                 >
                   {label}
@@ -293,7 +293,7 @@ export function IndexView({
                   aria-pressed={selected}
                   onClick={() => setDisplay(option.id)}
                   className={`cursor-pointer uppercase transition-colors ${
-                    selected ? "text-ink" : "text-ink/55 hover:text-ink"
+                    selected ? "text-ink" : "text-ink/80 hover:text-ink"
                   }`}
                 >
                   {option.label}
