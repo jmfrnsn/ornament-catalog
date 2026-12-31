@@ -4,7 +4,7 @@ A small research system that takes a natural-language question, routes sub-quest
 
 It lives in the `ornament-catalog` repo as a standalone package: run every command from `research-agent/`. The catalog's site build, lint and type check ignore this folder. Research output stays here (`runs/` is gitignored) and never writes to the catalog or Notion; a later export step will produce candidate rows for review.
 
-Status: milestone 2 of 8 (scaffold plus the OpenAlex adapter). The plan was revised around the catalog's museum holdings: catalog museum adapters come next, then comparison museums, digitized books and newspapers, the pipeline stages, and the CLI with a catalog review export. See [`docs/milestones.md`](docs/milestones.md).
+Status: milestone 3 of 8 (scaffold, the OpenAlex adapter, and adapters for the three museums the catalog draws from: the Met, the Art Institute of Chicago and the Cleveland Museum of Art). Comparison museums come next, then digitized books and newspapers, the pipeline stages, and the CLI with a catalog review export. See [`docs/milestones.md`](docs/milestones.md).
 
 ## Setup
 
@@ -43,6 +43,8 @@ Runtime: `zod` only. Dev: `typescript`, `vitest`, `eslint` with `typescript-esli
 - loc.gov JSON API: 20 requests per minute, and exceeding it blocks the client for 1 hour. Its robots.txt also sets `Crawl-delay: 5`, so requests to www.loc.gov are spaced 5 seconds apart. Under heavy load it may return a 200 HTML CAPTCHA page; the client treats that as a soft rate limit and backs off.
 - OpenAlex: now meters usage as a daily dollar budget (about $0.10 per day per network without a key, $1 with a free key). The keyless budget is shared by everyone on your IP address, so on shared or cloud networks it may already be spent; set `OPENALEX_API_KEY`. The key is sent as `Authorization: Bearer`, which the docs support alongside `api_key=`. Search requests cost $1 per 1,000; the adapter makes one per sub-query, or two when it has to widen.
 - OpenAlex `mailto`: the polite pool was retired in February 2026. Without a key, a real address in `mailto` now also draws on a shared $1 daily budget for that address and can cause 429s. So `OPENALEX_MAILTO` is opt-in and only sent when no key is set.
+- The Met: `/public/collection/v1/search` was retired on October 1, 2026, and now answers with a pointer to `/public/collection/v1.1/search`. That endpoint takes the same filters plus `offset` and `limit` (default 100, max 500), so the adapter asks for one page instead of every matching ID. `collectionapi.metmuseum.org` has no robots.txt (404), which RFC 9309 treats as no restrictions; the published limit is 80 requests a second ([metmuseum.github.io](https://metmuseum.github.io/)).
+- Art Institute of Chicago: anonymous use is throttled to 60 requests a minute, and the docs ask for an `AIC-User-Agent` header with a project name and contact email ([api.artic.edu/docs](https://api.artic.edu/docs/)). The adapter sends the same string as `User-Agent`. Responses license `description` as CC-BY 4.0 and everything else as CC0; that notice is kept on each record's `rights.note`.
 - arXiv: the API terms allow one request every 3 seconds on a single connection, but `export.arxiv.org/robots.txt` is `Disallow: /`. Its policy is marked `api-terms`, meaning the published API terms govern access to that host. `Crawl-delay` still applies, and arxiv.org pages (`/abs`, `/pdf`, `/html`) follow robots.txt fully, including its 15 second crawl delay.
 
 ## OpenAlex adapter
@@ -58,8 +60,24 @@ Known data quirk, seen in the recorded fixtures: OpenAlex can attach a book revi
 
 Fixtures in `tests/fixtures/openalex/` are real responses recorded with `npm run record -- openalex`.
 
+## Catalog and museum adapters
+
+`src/catalog/catalog.ts` reads `../data/ornaments/sources.json` and `origins.json` (set `CATALOG_DIR` to move it). It is read only. `museumRef()` turns a catalog URL into an adapter ID and the ID that adapter's `lookup()` takes; every current catalog source resolves, and a test checks that against the real export.
+
+`src/adapters/museums/` has one file per museum (`met.ts`, `artic.ts`, `cleveland.ts`) and shared helpers in `fields.ts`. Each adapter has `search()` for keyword queries and an optional `lookup()` (added to `SourceAdapter`) for a known object.
+
+- Every passage quotes one named field of the museum record, with a `field` locator giving its path, e.g. `objectDate` or `constituents[1].name (role: Artist)`. Short fields are quoted whole. Fields over 800 characters are cut around the search terms, like abstracts.
+- Values are kept exactly as published, including the museum's own bracketed notes in inscriptions. The one change: HTML in prose and citation fields has its tags removed and entities decoded, and the locator says "HTML tags removed". Tests check every passage against the raw field it names.
+- `date_text` is the museum's display date ("1540 after", "n.d.", "ca. 1545–60"). `date` comes from the museum's begin and end years, which can be wider than the display date or, at Chicago, filled from the artist's active years when the work is undated. Both are kept.
+- `place_text` comes only from fields that state where a work was made: the Met's city, state, country and region (joined most specific first), and Chicago's `place_of_origin`. Nationality and Cleveland's `culture` ("Italy", "Czechoslovakia, 20th century") are quoted under their own names and never used as a place.
+- `rights` keeps the museum's own field and value (`isPublicDomain: true`, `share_license_status: CC0`, `is_public_domain: true`). `image_url` is set only when that field marks the object as open, so a restricted image is never proposed.
+- A sub-query's date range is sent as each museum's year filter. Its place is not sent, because most of these prints leave the geography fields empty and a place filter would drop them.
+- Cleveland treats a multiword `q` as AND and returns few results; widening is left to the retrieve stage in milestone 6.
+
+Fixtures in `tests/fixtures/{met,artic,cleveland}/` were recorded with `npm run record -- <museum>` from catalog objects (Met 407171 and 407178, Chicago 108932, Cleveland 1992.35 and 1952.291) and one 1500 to 1600 "grotesque ornament" search per museum. A Met search fixture records the objects it lists, too.
+
 ## Sources
 
-Automated in phase 1: OpenAlex, Library of Congress Chronicling America (loc.gov API only; the legacy chroniclingamerica.loc.gov API was retired in 2025), and arXiv.
+Automated: OpenAlex (milestone 2), and the Met, the Art Institute of Chicago and the Cleveland Museum of Art (milestone 3). Planned: the V&A and Rijksmuseum, then the Internet Archive, Gallica and loc.gov (loc.gov API only; the legacy chroniclingamerica.loc.gov API was retired in 2025). See `docs/milestones.md`.
 
 Marked "manual import" and never automated: JSTOR, WorldCat, Artstor, Elicit (`src/adapters/manual.ts`).

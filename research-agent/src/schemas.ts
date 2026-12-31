@@ -29,6 +29,19 @@ export const SourceLink = z.object({
 });
 export type SourceLink = z.infer<typeof SourceLink>;
 
+/**
+ * What the holding institution says about reuse, kept as the institution states it.
+ * `field` and `value` are the source's own field name and value, verbatim.
+ */
+export const Rights = z.object({
+  status: z.enum(["public_domain", "cc0", "restricted", "unknown"]),
+  field: z.string().min(1),
+  value: z.string().min(1),
+  /** Exceptions the source attaches, e.g. AIC licenses `description` as CC-BY. */
+  note: z.string().min(1).nullable(),
+});
+export type Rights = z.infer<typeof Rights>;
+
 export const SourceRecord = z.object({
   id: z.string().min(1),
   source_id: AdapterId,
@@ -44,6 +57,8 @@ export const SourceRecord = z.object({
   doi: Doi.nullable(),
   open_access_url: z.string().url().nullable(),
   image_url: z.string().url().nullable(),
+  /** Museum reuse terms for the object record and image. Null for sources without them. */
+  rights: Rights.nullable(),
   /** Every adapter that returned this work. Dedupe merges these; it never drops one. */
   source_links: z.array(SourceLink).min(1),
   raw_metadata: z.record(z.unknown()),
@@ -52,7 +67,8 @@ export const SourceRecord = z.object({
 export type SourceRecord = z.infer<typeof SourceRecord>;
 
 export const Locator = z.object({
-  kind: z.enum(["page", "section", "ocr_region", "abstract", "span"]),
+  /** `field`: one named field of a structured record; `value` names the field path. */
+  kind: z.enum(["page", "section", "ocr_region", "abstract", "span", "field"]),
   value: z.string().min(1),
 });
 

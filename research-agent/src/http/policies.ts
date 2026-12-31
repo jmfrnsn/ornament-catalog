@@ -29,6 +29,13 @@ export const DEFAULT_HOST_POLICIES: Record<string, HostPolicy> = {
   },
   // arxiv.org /abs, /pdf and /html are allowed by robots.txt with Crawl-delay: 15.
   "arxiv.org": { minIntervalMs: 3_000, maxConcurrent: 1, robots: "respect" },
+  // The Met: "Please limit request rate to 80 requests per second" (metmuseum.github.io).
+  // No robots.txt on this host (404), which RFC 9309 treats as no restrictions.
+  "collectionapi.metmuseum.org": { minIntervalMs: 100, maxConcurrent: 2, robots: "respect" },
+  // Art Institute of Chicago: anonymous users are throttled to 60 requests per minute (api.artic.edu/docs).
+  "api.artic.edu": { minIntervalMs: 1_000, maxConcurrent: 1, robots: "respect" },
+  // Cleveland Museum of Art Open Access: no published limit, so one request a second.
+  "openaccess-api.clevelandart.org": { minIntervalMs: 1_000, maxConcurrent: 1, robots: "respect" },
 };
 
 export const FALLBACK_POLICY: HostPolicy = { minIntervalMs: 2_000, maxConcurrent: 1, robots: "respect" };

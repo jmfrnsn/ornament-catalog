@@ -42,7 +42,9 @@ Committed. Covers config, the HTTP client with cache, per-host rate limits, robo
 
 Committed, with recorded fixtures. 70 tests pass.
 
-### 3. Catalog museums: The Met, Cleveland and the Art Institute of Chicago
+### 3. Catalog museums: The Met, Cleveland and the Art Institute of Chicago (done)
+
+Committed, with recorded fixtures. 99 tests pass. Two changes from the plan below: the Met's old search endpoint was retired in October 2026, so the adapter uses the paginated `v1.1/search`, and adapters gained an optional `lookup()` for a known object ID, which `--source` will use in milestone 6.
 
 - Add a read-only catalog loader for `sources.json` and `origins.json`. It maps a catalog ID to its museum object URL, and it never writes to either file.
 - Add one adapter per museum. Each returns the object record and quotes its date, maker, culture or nationality, place fields, medium, inscriptions, credit line and description. Each quote gets a `field` locator.
