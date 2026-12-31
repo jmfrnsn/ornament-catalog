@@ -1,0 +1,7 @@
+{
+  "request_url": "https://archive.org/advancedsearch.php?q=identifier%3Agrotesqueinchurc00wildrich&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=date&fl%5B%5D=year&fl%5B%5D=publisher&fl%5B%5D=language&fl%5B%5D=subject&fl%5B%5D=description&fl%5B%5D=licenseurl&fl%5B%5D=rights&fl%5B%5D=possible-copyright-status&rows=1&output=json",
+  "recorded_at": "2026-12-31T03:33:39.546Z",
+  "status": 200,
+  "content_type": "application/json",
+  "body": "{\"responseHeader\":{\"status\":0,\"QTime\":18,\"params\":{\"query\":\"identifier:grotesqueinchurc00wildrich\",\"qin\":\"identifier:grotesqueinchurc00wildrich\",\"fields\":\"identifier,title,creator,date,year,publisher,language,subject,description,licenseurl,rights,possible-copyright-status\",\"wt\":\"json\",\"rows\":1,\"start\":0}},\"response\":{\"numFound\":1,\"start\":0,\"docs\":[{\"creator\":\"Wildridge, T. Tindall (Thomas Tindall)\",\"date\":\"1899-01-01T00:00:00Z\",\"description\":[\"vii, 228 p. 23 cm\",\"Includes index\",\"\\\"Only 400 copies of this book published for sale, and this is no. 1.\\\"\"],\"identifier\":\"grotesqueinchurc00wildrich\",\"language\":\"eng\",\"possible-copyright-status\":\"NOT_IN_COPYRIGHT\",\"publisher\":\"London : W. Andrews\",\"subject\":[\"Grotesque\",\"Christian art and symbolism\",\"Church decoration and ornament\"],\"title\":\"The grotesque in church art\",\"year\":1899}]}}"
+}

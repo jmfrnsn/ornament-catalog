@@ -24,6 +24,10 @@ export class DiskCache {
     private readonly now: () => number = Date.now,
   ) {}
 
+  get defaultTtlMs(): number {
+    return this.ttlMs;
+  }
+
   static keyFor(url: string): string {
     return createHash("sha256").update(url).digest("hex");
   }

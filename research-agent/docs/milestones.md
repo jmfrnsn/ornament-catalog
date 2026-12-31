@@ -28,7 +28,7 @@ So the questions that matter are about individual objects. When was it made, who
 | Conflict dimensions | date, attribution, number, interpretation | Adds `place` and `basis`, which separate place of production, artist nationality, culture and depicted site, matching the `basis` field in `origins.json` |
 | Entry point | Free question only | Adds `--source <catalog id>`, which plans sub-questions from one catalog record |
 | Output | Markdown report, Supabase, `runs/<id>.json` | Same, plus a review file of proposed notes, origin records and related objects in the catalog's own shapes |
-| Milestone count | 7 | 8 (2 done, 6 to go) |
+| Milestone count | 7 | 8 |
 
 Rules that stay as written: every quote must be an exact substring of a stored passage, conflicts are never reconciled, thin evidence means fewer claims, no scraping of sites without APIs, no piracy sources, and nothing is written to Notion or the catalog's data files automatically.
 
@@ -53,7 +53,9 @@ Committed, with recorded fixtures. 99 tests pass. Two changes from the plan belo
 - Record fixtures from objects already in the catalog: Met 407178 and 407171 (Italian 16th century, after Massys and Bos), Chicago 108932 (Paul Flindt) and Cleveland 1992.35 (Mucha).
 - Done when each adapter's tests pass on fixtures, field quotes match the stored record text exactly, and a schema test covers the `field` locator.
 
-### 4. Comparison museums: V&A and Rijksmuseum
+### 4. Comparison museums: V&A and Rijksmuseum (done)
+
+Committed, with recorded fixtures. 115 tests pass. The pair in the fixtures is the catalog's Chicago 95548 (Sebald Beham, "Ornament with a Palmette") and Rijksmuseum RP-P-OB-8092 ("Fries met een palmet tussen bladranken"), linked on maker and title and dated differently ("n.d." and "1510 - 1550"). Two changes from the plan below: the Rijksmuseum search matches one word per field, so sub-queries gained an optional `maker`, and links also form on a shared catalogue raisonné number.
 
 - These two hold large print rooms with other impressions of the same designs. That is how date and attribution disagreements surface.
 - V&A Collections API v2 needs no key. Its terms ask for at most one request a second and 3,000 a day, and they forbid caching responses for more than four weeks ([V&A API terms, section 9](https://www.vam.ac.uk/info/va-websites-terms-conditions)). The cache gets a per-host TTL cap to enforce that.
@@ -62,7 +64,9 @@ Committed, with recorded fixtures. 99 tests pass. Two changes from the plan belo
 - Cooper Hewitt (through the Smithsonian Open Access API) and Europeana need free keys, so they become optional one-file adapters after this milestone.
 - Done when fixtures include at least one design that another museum also holds, and a test shows the two records stay separate but linked.
 
-### 5. Digitized books, prints and newspapers: Internet Archive, Gallica, loc.gov
+### 5. Digitized books, prints and newspapers: Internet Archive, Gallica, loc.gov (done)
+
+Committed, with recorded fixtures. 133 tests pass. Changes from the plan below: Gallica's APIs moved to the `openapi.bnf.fr` gateway, and the old endpoints block automated clients, so the adapter uses the gateway. loc.gov is three adapters (`loc-newspapers`, `loc-photos`, `loc-books`) on one shared base, and its slow searches got a longer per-host timeout. The Internet Archive's beta full-text search is not used at all.
 
 - Internet Archive: the metadata search plus the item's OCR text for digitized pattern books and ornament handbooks ([search API notes](https://archive.org/help/aboutsearch.htm)). Full-text search is in beta, so the adapter treats its failures as soft errors.
 - Gallica (BnF): SRU search for French prints and books, plus OCR text. Its published quota is 10 SRU requests a minute per IP, under a 150-a-minute ceiling shared across Gallica's APIs ([BnF Gallica search API](https://api.bnf.fr/fr/rechercher-des-documents-dans-gallica)).
@@ -70,7 +74,10 @@ Committed, with recorded fixtures. 99 tests pass. Two changes from the plan belo
 - All OCR text is kept exactly as stored and flagged `is_ocr`.
 - Done when each adapter has fixtures, OCR passages carry the flag, and the newspaper path still passes the original silent-film smoke test.
 
-### 6. Plan, retrieve, dedupe
+### 6. Plan, retrieve, dedupe (done)
+
+Committed. 157 tests pass. Changes from the plan below: catalog plans use fixed rules rather than the LLM, so `--dry-run --source` needs no model and no network. Both an OpenAI-compatible provider and Anthropic landed, using plain `fetch`. Source failures become Gaps instead of stopping the run.
+
 
 - Planning works from either a free question or `--source <catalog id>`. A catalog record yields 3 to 8 sub-questions about date, maker or design source, place, other impressions, scholarship, and period publications. Each one is routed to museum, library or scholarly sources.
 - Same planning rules as before: retry once on invalid output, then fail loudly.
@@ -79,7 +86,10 @@ Committed, with recorded fixtures. 99 tests pass. Two changes from the plan belo
 - This milestone wires the first real LLM provider into `llm.ts`. `MockLlm` stays the test default.
 - Done when `--dry-run --source <id>` prints routes with no network calls, and the dedupe tests cover the "Movie-Struck Girls" year split and the cross-museum impression case.
 
-### 7. Extract, synthesize, verify, conflicts
+### 7. Extract, synthesize, verify, conflicts (done)
+
+Committed. 177 tests pass. Changes from the plan below: the model drafts claims one record at a time, verification runs before synthesis, and synthesis writes short per-sub-question summaries from verified claims, each seeing only cited passages. Conflicts are detected by code, except interpretation conflicts, which come from synthesis and must cite claims from two records.
+
 
 - Extraction pulls the top passages per sub-question: record fields, abstracts, and OCR pages flagged as possibly containing errors.
 - Synthesis writes claims only from the supplied passages. Each claim cites passage IDs, and synthesis never sees passages the claim doesn't cite.
@@ -87,7 +97,7 @@ Committed, with recorded fixtures. 99 tests pass. Two changes from the plan belo
 - Conflicts are recorded along date, attribution, place, basis, number and interpretation, and never reconciled. An example would be two impressions dated differently by two museums.
 - Done when the verbatim-quote test and the place-versus-nationality test both pass.
 
-### 8. CLI, report, catalog export, end-to-end test
+### 8. CLI, report, catalog export, end-to-end test (done)
 
 - `cli.ts "<question>"` and `cli.ts --source <id>` print Markdown with Findings, Conflicts, Sources and Gaps. Each claim shows its source and verbatim quote. Runs are saved to Supabase and exported as `runs/<run_id>.json`.
 - Add `exports/<run_id>.review.json` for review, never applied automatically. It holds:

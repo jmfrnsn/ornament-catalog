@@ -138,6 +138,7 @@ export function metToSourceRecord(raw: unknown, requestUrl: string, retrievedAt:
 
 export class MetAdapter implements SourceAdapter {
   readonly id = "met";
+  readonly holds = "objects" as const;
   readonly kind = "archival" as const;
   private readonly now: () => Date;
 

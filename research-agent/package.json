@@ -13,6 +13,7 @@
   "license": "UNLICENSED",
   "description": "Provenance-first research agent: every claim tied to a verbatim source passage.",
   "dependencies": {
+    "@supabase/supabase-js": "^2.109.0",
     "zod": "^3.25.76"
   },
   "devDependencies": {
