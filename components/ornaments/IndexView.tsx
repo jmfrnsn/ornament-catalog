@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 import { ArchiveSourceButton } from "@/components/ornaments/ArchiveSourceButton";
 import { IndexListView } from "@/components/ornaments/IndexListView";
 import { OrnamentImage } from "@/components/ornaments/OrnamentImage";
+import { isPlainClick, SpecimenDetail, SpecimenPanel } from "@/components/ornaments/SpecimenPanel";
 import type { OrnamentFigure } from "@/lib/ornaments/figure-catalog";
 import { geographicDisplayMode, groupFigureOrigins } from "@/lib/ornaments/geography";
 
@@ -54,6 +55,8 @@ function SpecimenCell({
   delay,
   reduceMotion,
   embed,
+  open,
+  onOpen,
 }: {
   figure: OrnamentFigure;
   isAdmin: boolean;
@@ -61,6 +64,8 @@ function SpecimenCell({
   delay: number;
   reduceMotion: boolean;
   embed: boolean;
+  open: boolean;
+  onOpen: () => void;
 }) {
   const year = figure.source.year?.trim() || "";
 
@@ -73,10 +78,17 @@ function SpecimenCell({
         delay,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className="ornament-index-cell group relative flex h-full min-h-0 flex-col"
+      className={`ornament-index-cell group relative flex h-full min-h-0 flex-col${open ? " is-open" : ""}`}
     >
       <Link
         href={sourceHref(figure.source.id, embed)}
+        aria-current={open ? "true" : undefined}
+        aria-label={figure.source.title}
+        onClick={(event) => {
+          if (!isPlainClick(event)) return;
+          event.preventDefault();
+          onOpen();
+        }}
         className="flex h-full min-h-0 flex-col items-center px-6 py-8 sm:px-8 sm:py-10"
       >
         <div className="relative mx-auto w-full max-w-[9.5rem] flex-1">
@@ -130,6 +142,8 @@ export function IndexView({
     embed ? "grid" : "list",
   );
   const [eraFilter, setEraFilter] = useState<string | null>(null);
+  const [openId, setOpenId] = useState<string | null>(null);
+  const closePanel = useCallback(() => setOpenId(null), []);
 
   const paneTransition = {
     duration: reduceMotion ? 0.01 : 0.28,
@@ -183,6 +197,7 @@ export function IndexView({
     return figures.filter((figure) => figure.source.era === eraFilter);
   }, [eraFilter, figures]);
 
+  const openFigure = visibleFigures.find((figure) => figure.source.id === openId) ?? null;
   const count = visibleFigures.length;
   const geographyLabel = useMemo(
     () => geographicDisplayMode(groupFigureOrigins(visibleFigures).groups) === "globe" ? "Globe" : "Map",
@@ -236,7 +251,7 @@ export function IndexView({
         </div>
 
         <div
-          className="ornament-index-head-cell is-flush-left tracking-[0.08em]"
+          className="ornament-index-head-cell ornament-index-filters is-flush-left tracking-[0.08em]"
           role="group"
           aria-label="Filter by era"
         >
@@ -244,11 +259,9 @@ export function IndexView({
             type="button"
             aria-pressed={eraFilter === null}
             onClick={() => setEraFilter(null)}
-            className={`cursor-pointer uppercase transition-colors ${
-              eraFilter === null ? "text-ink" : "text-ink/80 hover:text-ink"
-            }`}
+            className="ornament-index-toggle"
           >
-            All
+            <span>All</span>
           </button>
           {eras.map(([raw, label]) => {
             const selected = eraFilter === raw;
@@ -259,18 +272,14 @@ export function IndexView({
                   type="button"
                   aria-pressed={selected}
                   onClick={() => setEraFilter(selected ? null : raw)}
-                  className={`cursor-pointer uppercase transition-colors ${
-                    selected ? "text-ink" : "text-ink/80 hover:text-ink"
-                  }`}
+                  className="ornament-index-toggle"
                 >
-                  {label}
+                  <span>{label}</span>
                 </button>
               </span>
             );
           })}
         </div>
-
-        <div className="ornament-index-head-cell hidden lg:block" aria-hidden />
 
         <div
           className="ornament-index-head-cell ornament-index-display flex justify-start gap-x-0 max-lg:col-start-2 lg:justify-end"
@@ -292,11 +301,9 @@ export function IndexView({
                   type="button"
                   aria-pressed={selected}
                   onClick={() => setDisplay(option.id)}
-                  className={`cursor-pointer uppercase transition-colors ${
-                    selected ? "text-ink" : "text-ink/80 hover:text-ink"
-                  }`}
+                  className="ornament-index-toggle"
                 >
-                  {option.label}
+                  <span>{option.label}</span>
                 </button>
               </span>
             );
@@ -329,6 +336,8 @@ export function IndexView({
                 onArchiveChange={onArchiveChange}
                 reduceMotion={reduceMotion}
                 embed={embed}
+                openId={openFigure?.source.id ?? null}
+                onOpen={setOpenId}
               />
             </motion.div>
           ) : display === "geography" ? (
@@ -360,20 +369,29 @@ export function IndexView({
               }
               transition={paneTransition}
             >
-              <div className="ornament-index-grid">
-                {visibleFigures.map((figure, index) => (
-                  <SpecimenCell
-                    key={figure.source.id}
-                    figure={figure}
-                    isAdmin={isAdmin}
-                    onArchiveChange={onArchiveChange}
-                    delay={
-                      reduceMotion ? 0 : Math.min(index * 0.022, 0.55)
-                    }
-                    reduceMotion={reduceMotion}
-                    embed={embed}
-                  />
-                ))}
+              <div className={`ornament-index-split${openFigure ? " is-open" : ""}`}>
+                <div className="ornament-index-grid">
+                  {visibleFigures.map((figure, index) => (
+                    <SpecimenCell
+                      key={figure.source.id}
+                      figure={figure}
+                      isAdmin={isAdmin}
+                      onArchiveChange={onArchiveChange}
+                      delay={
+                        reduceMotion ? 0 : Math.min(index * 0.022, 0.55)
+                      }
+                      reduceMotion={reduceMotion}
+                      embed={embed}
+                      open={figure.source.id === openFigure?.source.id}
+                      onOpen={() => setOpenId(figure.source.id === openFigure?.source.id ? null : figure.source.id)}
+                    />
+                  ))}
+                </div>
+                {openFigure ? (
+                  <SpecimenPanel label="Specimen" onClose={closePanel}>
+                    <SpecimenDetail figure={openFigure} />
+                  </SpecimenPanel>
+                ) : null}
               </div>
             </motion.div>
           )}
