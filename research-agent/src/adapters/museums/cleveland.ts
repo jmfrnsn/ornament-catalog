@@ -139,6 +139,7 @@ export function clevelandToSourceRecord(raw: unknown, requestUrl: string, retrie
 
 export class ClevelandAdapter implements SourceAdapter {
   readonly id = "cleveland";
+  readonly holds = "objects" as const;
   readonly kind = "archival" as const;
   private readonly now: () => Date;
 

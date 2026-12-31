@@ -104,6 +104,14 @@ export type Quote = z.infer<typeof Quote>;
 
 export const Confidence = z.enum(["supported", "partial", "unsupported"]);
 
+/**
+ * What a claim is about, so verification can apply type rules and conflicts
+ * compare like with like. `place_made` is where an object was produced;
+ * `place_published` is where a print or book was issued.
+ */
+export const ClaimType = z.enum(["date", "maker", "design_source", "place_made", "place_published", "number", "other"]);
+export type ClaimType = z.infer<typeof ClaimType>;
+
 export const Claim = z
   .object({
     id: z.string().min(1),
@@ -113,6 +121,14 @@ export const Claim = z
     quotes: z.array(Quote).min(1),
     confidence: Confidence,
     notes: z.string().nullable(),
+    /** The record the claim was drawn from. A claim never mixes records. */
+    record_id: z.string().min(1).optional(),
+    type: ClaimType.optional(),
+    /** "record" for the record's own object, otherwise a short name such as a maker. */
+    subject: z.string().min(1).optional(),
+    /** The claimed value, copied from the quote, e.g. "1540 after" or "Antwerp". */
+    value: z.string().min(1).nullable().optional(),
+    sub_question_ids: z.array(z.string().min(1)).optional(),
   })
   .refine((c) => c.quotes.every((q) => c.passage_ids.includes(q.passage_id)), {
     message: "every quote must come from a cited passage",
@@ -120,7 +136,17 @@ export const Claim = z
   });
 export type Claim = z.infer<typeof Claim>;
 
-export const ConflictDimension = z.enum(["date", "attribution", "number", "interpretation"]);
+/** One line of a sub-question's summary. It restates only the claims it lists. */
+export const Finding = z.object({
+  sub_question_id: z.string().min(1),
+  text: z.string().min(1),
+  claim_ids: z.array(z.string().min(1)).min(1),
+});
+export type Finding = z.infer<typeof Finding>;
+
+/** `basis`: what a work is after or copied from, e.g. "after Cornelis Bos". */
+export const ConflictDimension = z.enum(["date", "attribution", "place", "basis", "number", "interpretation"]);
+export type ConflictDimension = z.infer<typeof ConflictDimension>;
 
 export const Conflict = z.object({
   id: z.string().min(1),
@@ -131,6 +157,28 @@ export const Conflict = z.object({
 });
 export type Conflict = z.infer<typeof Conflict>;
 
+/** Why two records at different institutions may show the same design. */
+export const RelatedBasis = z.enum(["maker", "title", "catalogue_number"]);
+export type RelatedBasis = z.infer<typeof RelatedBasis>;
+
+/**
+ * A candidate link between two records, for a person to judge. Both records
+ * stay separate, with their own dates and attributions, so disagreements stay visible.
+ */
+export const RelatedLink = z
+  .object({
+    id: z.string().min(1),
+    kind: z.literal("related_impression"),
+    record_ids: z.tuple([z.string().min(1), z.string().min(1)]),
+    basis: z.array(RelatedBasis).min(1),
+    /** The record text each basis rests on, verbatim from the named field or passage. */
+    evidence: z
+      .array(z.object({ record_id: z.string().min(1), basis: RelatedBasis, field: z.string().min(1), text: z.string().min(1) }))
+      .min(2),
+  })
+  .refine((l) => l.record_ids[0] !== l.record_ids[1], { message: "a record cannot be related to itself" });
+export type RelatedLink = z.infer<typeof RelatedLink>;
+
 export const SubQuery = z.object({
   id: z.string().min(1),
   text: z.string().min(1),
@@ -138,8 +186,30 @@ export const SubQuery = z.object({
   keywords: z.array(z.string().min(1)).min(1),
   date_range: z.object({ start: IsoPartialDate, end: IsoPartialDate }).optional(),
   place: z.string().min(1).optional(),
+  /** A maker's name, for sources that search makers separately from keywords (Rijksmuseum). */
+  maker: z.string().min(1).optional(),
 });
 export type SubQuery = z.infer<typeof SubQuery>;
+
+/** Where a plan came from, and for catalog plans, the object to fetch directly. */
+export const Plan = z.object({
+  question: z.string().min(1),
+  mode: z.enum(["question", "catalog_source"]),
+  catalog_source_id: z.string().optional(),
+  /** The catalog object's own museum record, fetched by id rather than searched for. */
+  seed: z.object({ source_id: AdapterId, external_id: z.string().min(1) }).optional(),
+  sub_questions: z.array(SubQuery).min(3).max(8),
+});
+export type Plan = z.infer<typeof Plan>;
+
+/** Something the run could not cover. Reported in the Gaps section, never hidden. */
+export const Gap = z.object({
+  kind: z.enum(["source_error", "manual_import", "no_results", "thin_evidence", "dropped_claim", "unsupported_field"]),
+  message: z.string().min(1),
+  source_id: z.string().optional(),
+  sub_question_id: z.string().optional(),
+});
+export type Gap = z.infer<typeof Gap>;
 
 export const Run = z.object({
   id: z.string().uuid(),

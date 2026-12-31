@@ -91,15 +91,15 @@ export class HttpClient {
     const parsed = new URL(url);
     if (isBlockedHost(parsed.hostname)) throw new BlockedHostError(parsed.hostname);
 
+    const policy = this.policyFor(parsed.hostname);
     if (!opts.noCache) {
-      const hit = await this.cache.get(url, opts.ttlMs);
+      const hit = await this.cache.get(url, cacheTtl(opts.ttlMs ?? this.cache.defaultTtlMs, policy));
       if (hit) {
         log.debug("cache hit", { url: redact(url) });
         return { url, status: hit.status, contentType: hit.content_type, body: hit.body, fromCache: true };
       }
     }
 
-    const policy = this.policyFor(parsed.hostname);
     const rules = await this.robotsFor(parsed);
     if (policy.robots === "respect" && !isPathAllowed(rules, parsed.pathname + parsed.search)) {
       throw new RobotsDisallowedError(url);
@@ -110,7 +110,7 @@ export class HttpClient {
     let lastProblem = "no attempt made";
 
     for (let attempt = 0; attempt <= maxRetries; attempt++) {
-      const outcome = await this.attempt(parsed, expect, opts.headers);
+      const outcome = await this.attempt(parsed, expect, opts.headers, policy.timeoutMs ?? this.opts.config.HTTP_TIMEOUT_MS);
       if (outcome.kind === "done") {
         if (!opts.noCache) await this.cache.set(url, toCacheEntry(outcome.result));
         return outcome.result;
@@ -124,14 +124,14 @@ export class HttpClient {
     throw new RetriesExhaustedError(url, maxRetries + 1, lastProblem);
   }
 
-  private async attempt(url: URL, expect: Expect, headers?: Record<string, string>): Promise<Attempt> {
+  private async attempt(url: URL, expect: Expect, headers: Record<string, string> | undefined, timeoutMs: number): Promise<Attempt> {
     let response: Response;
     let body: string;
     try {
       response = await this.limiter.schedule(url.hostname, () =>
         this.fetchImpl(url, {
           headers: { "User-Agent": this.ua, Accept: ACCEPT[expect], ...headers },
-          signal: AbortSignal.timeout(this.opts.config.HTTP_TIMEOUT_MS),
+          signal: AbortSignal.timeout(timeoutMs),
           redirect: "follow",
         }),
       );
@@ -215,4 +215,9 @@ function robotsFromStatus(status: number, body: string, token: string): RobotsRu
 
 function toCacheEntry(r: HttpResult) {
   return { status: r.status, content_type: r.contentType, body: r.body };
+}
+
+/** The requested TTL, shortened to the host's cap when its terms limit caching. */
+export function cacheTtl(requestedMs: number, policy: HostPolicy): number {
+  return policy.maxCacheTtlMs === undefined ? requestedMs : Math.min(requestedMs, policy.maxCacheTtlMs);
 }

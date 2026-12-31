@@ -155,6 +155,7 @@ export function articToSourceRecord(raw: unknown, licenseText: string | null | u
 
 export class ArticAdapter implements SourceAdapter {
   readonly id = "artic";
+  readonly holds = "objects" as const;
   readonly kind = "archival" as const;
   private readonly now: () => Date;
 

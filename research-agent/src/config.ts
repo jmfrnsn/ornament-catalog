@@ -33,7 +33,12 @@ const ConfigSchema = z.object({
   CATALOG_DIR: z.preprocess(emptyToUndefined, z.string().default("../data/ornaments")),
 
   RUNS_DIR: z.preprocess(emptyToUndefined, z.string().default("runs")),
+  /** Catalog review files from --source runs. Never applied to the catalog automatically. */
+  EXPORTS_DIR: z.preprocess(emptyToUndefined, z.string().default("exports")),
   TOP_N_PER_SUBQUERY: z.preprocess(emptyToUndefined, z.coerce.number().int().min(1).max(50).default(5)),
+  /** Records read and sent to the model per run, to bound LLM calls. */
+  MAX_RECORDS_PER_RUN: z.preprocess(emptyToUndefined, z.coerce.number().int().min(1).max(200).default(25)),
+  MAX_PASSAGES_PER_RECORD: z.preprocess(emptyToUndefined, z.coerce.number().int().min(1).max(200).default(40)),
   LOG_LEVEL: z.preprocess(emptyToUndefined, z.enum(["debug", "info", "warn", "error"]).default("info")),
 });
 
