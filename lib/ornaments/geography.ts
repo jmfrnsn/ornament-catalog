@@ -28,6 +28,9 @@ const REGIONS: Array<OriginRegion & { aliases: string[] }> = [
   { code: "156", name: "China", coordinates: [104, 35], aliases: ["china", "chinese"] },
   { code: "392", name: "Japan", coordinates: [138, 37], aliases: ["japan", "japanese"] },
   { code: "840", name: "United States", coordinates: [-99, 39], aliases: ["united states", "american", "usa"] },
+  { code: "724", name: "Spain", coordinates: [-3.7, 40.2], aliases: ["spain", "spanish"] },
+  { code: "528", name: "Netherlands", coordinates: [5.3, 52.1], aliases: ["netherlands", "dutch", "holland"] },
+  { code: "643", name: "Russia", coordinates: [40, 56], aliases: ["russia", "russian"] },
 ];
 
 const research = new Map(

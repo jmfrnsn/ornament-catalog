@@ -169,5 +169,1130 @@
     "basis": "artist nationality only",
     "note": "Giuseppe Bernardino Bison, \"Italian, Palmanova 1762-1844 Milan\"; birth/death cities only, no stated creation place. City n.a.",
     "evidenceUrl": "https://www.metmuseum.org/art/collection/search/342113"
+  },
+  {
+    "id": "2412cb68-4a1f-4572-9df8-cc1f5f729057",
+    "countryCode": "826",
+    "country": "United Kingdom",
+    "label": "United Kingdom (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Edgar Gilstrap Simpson (British, 1867–1945 (presumed)); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/347784"
+  },
+  {
+    "id": "3aa38344-0bde-4c0e-9d20-1afad0ca8a5c",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Eugène Delacroix (French, Charenton-Saint-Maurice 1798–1863 Paris); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/342877"
+  },
+  {
+    "id": "4fa8a70e-61c1-4d62-b187-0fd5d4176001",
+    "countryCode": "380",
+    "country": "Italy",
+    "label": "Italy (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists the artist as \"Anonymous, Italian, 18th century\"; this is a nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/406103"
+  },
+  {
+    "id": "e1cf2b3c-4fe6-4a3c-b297-e7f4166785be",
+    "countryCode": "156",
+    "country": "China",
+    "label": "China (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Lamqua (Chinese, 19th century); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/363839"
+  },
+  {
+    "id": "8123ae5b-b557-4616-b04c-e25075b51d05",
+    "countryCode": "380",
+    "country": "Italy",
+    "label": "Italy (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Francesco Bartoli (Italian, born Reggio, died 1779); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/676827"
+  },
+  {
+    "id": "12ad7000-7c00-49ad-b542-9ec245ad1dae",
+    "countryCode": "826",
+    "country": "United Kingdom",
+    "label": "United Kingdom (place of creation)",
+    "basis": "place of creation",
+    "note": "The V&A gives the place of creation as London.",
+    "evidenceUrl": "https://collections.vam.ac.uk/item/O73371"
+  },
+  {
+    "id": "1639873b-fb41-42c0-afc0-77e64a65e581",
+    "countryCode": "643",
+    "country": "Russia",
+    "label": "Russia (place of creation)",
+    "basis": "place of creation",
+    "note": "The V&A gives the place of creation as Russia.",
+    "evidenceUrl": "https://collections.vam.ac.uk/item/O1130501"
+  },
+  {
+    "id": "cbb21497-57eb-4d13-9ce5-1a2543a52fd6",
+    "countryCode": "380",
+    "country": "Italy",
+    "label": "Italy (place of origin)",
+    "basis": "museum place of origin",
+    "note": "The Art Institute gives the place of origin as \"Italy\".",
+    "evidenceUrl": "https://www.artic.edu/artworks/85482"
+  },
+  {
+    "id": "14e454b7-bfcf-456b-9eeb-b5114bb987b5",
+    "countryCode": "380",
+    "country": "Italy",
+    "label": "Italy (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Carlo Lasinio (Italian, Treviso 1759–1838 Pisa); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/766369"
+  },
+  {
+    "id": "3ba404b1-4c75-4006-a0c2-08d2f4f276e6",
+    "countryCode": "392",
+    "country": "Japan",
+    "label": "Japan (place of creation)",
+    "basis": "place of creation",
+    "note": "The Rijksmuseum gives the place of production as Japan.",
+    "evidenceUrl": "https://www.rijksmuseum.nl/nl/collectie/object/AK-MAK-336--5aff652dfc86d62753ad095bfe352e8e"
+  },
+  {
+    "id": "0c9a6767-73e5-42fc-b4ac-19563305e06b",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists the artist as \"Anonymous, French, 20th century\"; this is a nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/424040"
+  },
+  {
+    "id": "e01c28b5-ae19-4c20-9e19-c96d469ef604",
+    "countryCode": "826",
+    "country": "United Kingdom",
+    "label": "United Kingdom (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists the artist as \"Anonymous, British, 19th century\"; this is a nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/363361"
+  },
+  {
+    "id": "ac559287-5b12-4019-80b7-8c8820fc57ee",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Georges de Feure (French, Paris 1868–1943 Paris); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/857902"
+  },
+  {
+    "id": "62af4996-962a-4be2-aba3-770f2441c028",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists the artist as \"Anonymous, French, 17th century\"; this is a nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/724957"
+  },
+  {
+    "id": "5f4cc07b-f881-4812-b1e0-97c8d82afbdf",
+    "countryCode": "826",
+    "country": "United Kingdom",
+    "label": "United Kingdom (place of creation)",
+    "basis": "place of creation",
+    "note": "The V&A gives the place of creation as Great Britain.",
+    "evidenceUrl": "https://collections.vam.ac.uk/item/O828774"
+  },
+  {
+    "id": "6b2ea6eb-f4e8-4f4d-90a3-57805e73675b",
+    "countryCode": "826",
+    "country": "United Kingdom",
+    "label": "United Kingdom (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Isaac Ware (British, before 1704–1766 Hampstead); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/369725"
+  },
+  {
+    "id": "422d0f45-f293-4cec-b910-799099faa30e",
+    "countryCode": "",
+    "country": "Unknown",
+    "label": "Origin not stated",
+    "basis": "no supported country",
+    "note": "The Rijksmuseum lists the maker as anonymous and states no place of production.",
+    "evidenceUrl": "https://www.rijksmuseum.nl/nl/collectie/object/RP-T-1940-620--d6ee53b1c8653ab214e9816576a8d0e3"
+  },
+  {
+    "id": "8aabb707-ad43-445b-a7bf-2e9f47898173",
+    "countryCode": "840",
+    "country": "United States",
+    "label": "United States (place of origin)",
+    "basis": "museum place of origin",
+    "note": "The Art Institute gives the place of origin as \"United States\".",
+    "evidenceUrl": "https://www.artic.edu/artworks/190983"
+  },
+  {
+    "id": "1410090f-15c0-494c-aad0-b3a1e81c3289",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists the artist as \"Anonymous, French, 19th century\"; this is a nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/739328"
+  },
+  {
+    "id": "3bc15725-6998-4df6-abb1-660ce60f5891",
+    "countryCode": "",
+    "country": "Unknown",
+    "label": "Origin not stated",
+    "basis": "no supported country",
+    "note": "The Met lists the maker as \"Anonymous\" with no nationality, culture or place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/825321"
+  },
+  {
+    "id": "d1fdf474-4bc0-42ca-b593-59a3d50c46f6",
+    "countryCode": "380",
+    "country": "Italy",
+    "label": "Italy (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Guglielmo Ulrich (Italian, 1904–1977); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/346280"
+  },
+  {
+    "id": "da94623f-3637-4ecf-bed2-dd50c10dc0bd",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Jean-Baptiste Louis Plantar (French, Paris 1790–1879 Paris); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/922340"
+  },
+  {
+    "id": "447b6ad0-9d47-4e73-a02d-81ed56f464b5",
+    "countryCode": "380",
+    "country": "Italy",
+    "label": "Italy (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Enea Vico (Italian, Parma 1523–1567 Ferrara); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/397612"
+  },
+  {
+    "id": "6e16dd38-2edb-4bd6-92b8-7c203bbf3779",
+    "countryCode": "826",
+    "country": "United Kingdom",
+    "label": "United Kingdom (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Robert Adam (British, Kirkcaldy, Scotland 1728–1792 London); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/365742"
+  },
+  {
+    "id": "7a9ba5ff-bccf-412b-8f94-c09172d78df5",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists the artist as \"Anonymous, French, 19th century\"; this is a nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/712164"
+  },
+  {
+    "id": "61922df7-860b-421f-a7dd-c54b0bf90096",
+    "countryCode": "826",
+    "country": "United Kingdom",
+    "label": "United Kingdom (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Christopher Cass (British, 1678–1734); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/384122"
+  },
+  {
+    "id": "c8be466c-e0bd-4a00-a59b-63876c3ddd36",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Félix Leblanc (French, born Paris, 1823); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/742502"
+  },
+  {
+    "id": "9db54b26-bacc-4d0f-9738-265110c1ca0c",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "Getty ULAN gives Etienne de Lavallée-Poussin's preferred nationality as French; the Rijksmuseum record states no place of production.",
+    "evidenceUrl": "https://vocab.getty.edu/page/ulan/500016110"
+  },
+  {
+    "id": "65730d92-d80e-443c-8b17-228242fe5cc7",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists A. Le Canu (French, active Paris, 1750–70); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/343057"
+  },
+  {
+    "id": "92b7e6ee-0a4f-4e2c-bbb0-78bc4c801a77",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Charles Monblond (French, 19th century); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/346906"
+  },
+  {
+    "id": "ceccc0bc-0f9a-4691-a0a1-20b8214970b6",
+    "countryCode": "",
+    "country": "Unknown",
+    "label": "Origin not stated",
+    "basis": "no supported country",
+    "note": "The Met lists Theodor de Bry as \"Netherlandish, Liège 1528–1598 Frankfurt\", a historical region that spans more than one modern country, with no place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/424935"
+  },
+  {
+    "id": "a995ecbf-61b3-49ea-b976-eac16ce0e4c9",
+    "countryCode": "826",
+    "country": "United Kingdom",
+    "label": "United Kingdom (place of origin)",
+    "basis": "museum place of origin",
+    "note": "The Art Institute gives the place of origin as \"England\".",
+    "evidenceUrl": "https://www.artic.edu/artworks/109155"
+  },
+  {
+    "id": "2da8cbc9-11eb-41a4-a92b-2ed2dd9dec0d",
+    "countryCode": "",
+    "country": "Unknown",
+    "label": "Origin not stated",
+    "basis": "no supported country",
+    "note": "The Art Institute gives the place of origin as \"Flanders\", a historical region that spans more than one modern country.",
+    "evidenceUrl": "https://www.artic.edu/artworks/224014"
+  },
+  {
+    "id": "9d66bbb4-198d-4fa9-9bf6-fcce1b3aceec",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (cultural attribution)",
+    "basis": "cultural attribution",
+    "note": "The Cleveland Museum of Art gives the culture as \"France\"; no place of creation stated.",
+    "evidenceUrl": "https://clevelandart.org/art/1968.39"
+  },
+  {
+    "id": "53ffad55-969a-4e1a-b586-fc7dd402f623",
+    "countryCode": "380",
+    "country": "Italy",
+    "label": "Italy (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Michelangelo Pergolesi (Italian, active from 1760–died 1801); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/390253"
+  },
+  {
+    "id": "70a37fcd-2f48-4e7c-b402-061fa6271e46",
+    "countryCode": "826",
+    "country": "United Kingdom",
+    "label": "United Kingdom (place of creation)",
+    "basis": "place of creation",
+    "note": "The V&A gives the place of creation as Great Britain.",
+    "evidenceUrl": "https://collections.vam.ac.uk/item/O828773"
+  },
+  {
+    "id": "5e361605-394f-4e84-bbb8-0ade2ebdcec8",
+    "countryCode": "826",
+    "country": "United Kingdom",
+    "label": "United Kingdom (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Isaac Ware (British, before 1704–1766 Hampstead); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/424159"
+  },
+  {
+    "id": "96117a32-1d4f-4379-a64d-f68e5a84300e",
+    "countryCode": "392",
+    "country": "Japan",
+    "label": "Japan (place of origin)",
+    "basis": "museum place of origin",
+    "note": "The Art Institute gives the place of origin as \"Japan\".",
+    "evidenceUrl": "https://www.artic.edu/artworks/25117"
+  },
+  {
+    "id": "59820938-40e5-42bf-a5f4-c4efece0b311",
+    "countryCode": "380",
+    "country": "Italy",
+    "label": "Italy (cultural attribution)",
+    "basis": "cultural attribution",
+    "note": "The Cleveland Museum of Art gives the culture as \"Italy\"; no place of creation stated.",
+    "evidenceUrl": "https://clevelandart.org/art/1952.292"
+  },
+  {
+    "id": "b3db011c-e051-49ad-a1d7-8e0ee49b9f40",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists the artist as \"Anonymous, French, 20th century\"; this is a nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/424037"
+  },
+  {
+    "id": "b790a581-c531-43f4-a6c8-a119fb133fda",
+    "countryCode": "380",
+    "country": "Italy",
+    "label": "Italy (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists the artist as \"Anonymous, Italian, 16th century\"; this is a nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/407176"
+  },
+  {
+    "id": "d828b41f-4371-431f-84e4-c3d083c9a3a4",
+    "countryCode": "",
+    "country": "Unknown",
+    "label": "Origin not stated",
+    "basis": "no supported country",
+    "note": "The Met lists \"F. Mellerio Borgnis\" with no nationality, culture or place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/738666"
+  },
+  {
+    "id": "b55d2acf-ba32-416d-aea9-01b6ec968519",
+    "countryCode": "276",
+    "country": "Germany",
+    "label": "Germany (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Daniel Hopfer (German, Kaufbeuren 1471–1536 Augsburg); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/373131"
+  },
+  {
+    "id": "8323efcb-c44a-421e-b182-01e0e7f154c4",
+    "countryCode": "826",
+    "country": "United Kingdom",
+    "label": "United Kingdom (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met describes Mewès and Davis as \"active London and Paris, from 1900\"; Getty ULAN gives the firm's nationality as British. No place of creation stated.",
+    "evidenceUrl": "https://vocab.getty.edu/page/ulan/500221758"
+  },
+  {
+    "id": "155ed811-629f-407c-a5c6-814a2c3cd6d0",
+    "countryCode": "380",
+    "country": "Italy",
+    "label": "Italy (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Perino del Vaga (Pietro Buonaccorsi) (Italian, Florence 1501–1547 Rome); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/346298"
+  },
+  {
+    "id": "7a97b7ad-891c-4dcf-97f1-e5e38c92e546",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Jean Berain (French, Saint-Mihiel 1640–1711 Paris); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/664897"
+  },
+  {
+    "id": "ee51ce51-6e07-438d-91c0-091cf8db3227",
+    "countryCode": "826",
+    "country": "United Kingdom",
+    "label": "United Kingdom (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Horace Walpole, 4th Earl of Orford (British, London 1717–1797 London); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/368730"
+  },
+  {
+    "id": "6dd5a193-de9b-498b-9282-0e7a82ad2040",
+    "countryCode": "276",
+    "country": "Germany",
+    "label": "Germany (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Daniel Hopfer (German, Kaufbeuren 1471–1536 Augsburg); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/373130"
+  },
+  {
+    "id": "14ad7a8b-7639-454e-96a7-777de845d447",
+    "countryCode": "826",
+    "country": "United Kingdom",
+    "label": "United Kingdom (place of creation)",
+    "basis": "place of creation",
+    "note": "The V&A gives the place of creation as London.",
+    "evidenceUrl": "https://collections.vam.ac.uk/item/O842572"
+  },
+  {
+    "id": "01319766-5bba-4a74-a895-244f07eaa2f2",
+    "countryCode": "380",
+    "country": "Italy",
+    "label": "Italy (cultural attribution)",
+    "basis": "cultural attribution",
+    "note": "The Met attributes the drawing to the \"Italian School\" (19th century); no place of creation stated.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/724850"
+  },
+  {
+    "id": "f003c41b-cae2-4144-b3d9-d3c2aa49417c",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Georges de Feure (French, Paris 1868–1943 Paris); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/857901"
+  },
+  {
+    "id": "c0281506-8191-40f1-b175-3ecc61db57da",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists the artist as \"Anonymous, French, 19th century\"; this is a nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/711343"
+  },
+  {
+    "id": "5588d203-99b5-4a83-9b66-4d3f5977dbc3",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (cultural attribution)",
+    "basis": "cultural attribution",
+    "note": "The Cleveland Museum of Art gives the culture as \"France\"; no place of creation stated.",
+    "evidenceUrl": "https://clevelandart.org/art/1955.476"
+  },
+  {
+    "id": "46b9d16e-d2dc-4674-ae36-27c499848d64",
+    "countryCode": "840",
+    "country": "United States",
+    "label": "United States (place of origin)",
+    "basis": "museum place of origin",
+    "note": "The Art Institute gives the place of origin as \"United States\".",
+    "evidenceUrl": "https://www.artic.edu/artworks/131541"
+  },
+  {
+    "id": "6ec82f34-19d3-4639-a093-1cedd54d3013",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "Getty ULAN gives Hubert Robert's preferred nationality as French; the Rijksmuseum record states no place of production.",
+    "evidenceUrl": "https://vocab.getty.edu/page/ulan/500009558"
+  },
+  {
+    "id": "15aa3083-d1e2-4beb-ad30-421a5b551f8e",
+    "countryCode": "840",
+    "country": "United States",
+    "label": "United States (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Robert Bryer (American, 20th century); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/720117"
+  },
+  {
+    "id": "158519c7-1d6e-4442-9222-3681c8746a1b",
+    "countryCode": "840",
+    "country": "United States",
+    "label": "United States (place of origin)",
+    "basis": "museum place of origin",
+    "note": "The Art Institute gives the place of origin as \"United States\".",
+    "evidenceUrl": "https://www.artic.edu/artworks/74021"
+  },
+  {
+    "id": "e27d929f-9cc9-41fd-943f-c17c3f7354c2",
+    "countryCode": "380",
+    "country": "Italy",
+    "label": "Italy (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The V&A record names Francesco Brizzi without a place of origin; Getty ULAN (as Francesco Brizio) gives his preferred nationality as Italian, active in Bologna.",
+    "evidenceUrl": "https://vocab.getty.edu/page/ulan/500026437"
+  },
+  {
+    "id": "315f9910-0e31-44ba-a0ad-466321723944",
+    "countryCode": "826",
+    "country": "United Kingdom",
+    "label": "United Kingdom (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Thomas Johnson (British, 1714–1778); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/362300"
+  },
+  {
+    "id": "9b685e66-98c4-4f0f-91b0-96c41f9f4941",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists the artist as \"Anonymous, French, 19th century\"; this is a nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/711339"
+  },
+  {
+    "id": "f3487c81-b5c1-4265-8855-97ab587262b8",
+    "countryCode": "380",
+    "country": "Italy",
+    "label": "Italy (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists the artist as \"Anonymous, Italian, second half of the 16th century\"; this is a nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/363214"
+  },
+  {
+    "id": "85d582be-5410-4abd-b88f-68116bcf68b1",
+    "countryCode": "826",
+    "country": "United Kingdom",
+    "label": "United Kingdom (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Horace Walpole, 4th Earl of Orford (British, London 1717–1797 London); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/368729"
+  },
+  {
+    "id": "2dfc951b-aef2-4088-a634-c4dad654b93d",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Georges de Feure (French, Paris 1868–1943 Paris); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/857904"
+  },
+  {
+    "id": "e085da09-1881-4a79-9a7c-1f2a9b885ec6",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Georges de Feure (French, Paris 1868–1943 Paris); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/857918"
+  },
+  {
+    "id": "4c76d32d-7adc-4cb1-a983-709dd037e3a7",
+    "countryCode": "826",
+    "country": "United Kingdom",
+    "label": "United Kingdom (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists John Jessop Hardwick (British, London 1831–1917); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/395536"
+  },
+  {
+    "id": "73c2882e-689c-4dfc-97ba-41bead2d7884",
+    "countryCode": "840",
+    "country": "United States",
+    "label": "United States (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Thomas Fletcher (American, Alstead, New Hampshire 1787–1866 New Jersey); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/362900"
+  },
+  {
+    "id": "9a7bab23-88c0-4932-b07f-ee292d3ea4ba",
+    "countryCode": "380",
+    "country": "Italy",
+    "label": "Italy (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists the artist as \"Anonymous, Italian, 17th century\"; this is a nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/389380"
+  },
+  {
+    "id": "231abcc2-5f66-4e39-94a0-1a0ec4bb1175",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists the artist as \"Anonymous, French, 19th century\"; this is a nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/711310"
+  },
+  {
+    "id": "c1c3ec1c-5dbb-425e-8809-d62356d5e5b8",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (place of creation)",
+    "basis": "place of creation",
+    "note": "The Met gives the place of creation as Paris, France.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/746860"
+  },
+  {
+    "id": "273341e3-baa9-484b-84fe-204433bdd027",
+    "countryCode": "380",
+    "country": "Italy",
+    "label": "Italy (place of origin)",
+    "basis": "museum place of origin",
+    "note": "The Art Institute gives the place of origin as \"Italy\".",
+    "evidenceUrl": "https://www.artic.edu/artworks/93627"
+  },
+  {
+    "id": "396a426a-7654-49d5-b3da-9d665fe6a1a5",
+    "countryCode": "826",
+    "country": "United Kingdom",
+    "label": "United Kingdom (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Isaac Ware (British, before 1704–1766 Hampstead); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/370485"
+  },
+  {
+    "id": "b68ba008-f773-45cc-9c25-e2f3f3d38267",
+    "countryCode": "392",
+    "country": "Japan",
+    "label": "Japan (place of origin)",
+    "basis": "museum place of origin",
+    "note": "The Art Institute gives the place of origin as \"Japan\".",
+    "evidenceUrl": "https://www.artic.edu/artworks/25110"
+  },
+  {
+    "id": "6a026903-8246-4f36-99fc-d54a8ec44405",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Georges de Feure (French, Paris 1868–1943 Paris); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/857905"
+  },
+  {
+    "id": "555df13f-a6a9-466a-ab55-2201baa15b19",
+    "countryCode": "826",
+    "country": "United Kingdom",
+    "label": "United Kingdom (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met describes the maker, Richardson Ellson & Co., as British; no place of creation stated.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/386687"
+  },
+  {
+    "id": "7302aa71-ddff-40db-8c01-802ced0dd147",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (cultural attribution)",
+    "basis": "cultural attribution",
+    "note": "The Cleveland Museum of Art gives the culture as \"France\"; no place of creation stated.",
+    "evidenceUrl": "https://clevelandart.org/art/1963.594.1.a"
+  },
+  {
+    "id": "3573e6c5-e842-40aa-8292-a104ba8a10e2",
+    "countryCode": "380",
+    "country": "Italy",
+    "label": "Italy (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Michelangelo Pergolesi (Italian, active from 1760–died 1801); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/390279"
+  },
+  {
+    "id": "60fdac0a-2e8e-4652-b42a-74d457b3be4f",
+    "countryCode": "380",
+    "country": "Italy",
+    "label": "Italy (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists the artist as \"Anonymous, Italian, 16th century\"; this is a nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/407169"
+  },
+  {
+    "id": "f1672865-9d0a-4b12-84de-c778cc7bae35",
+    "countryCode": "826",
+    "country": "United Kingdom",
+    "label": "United Kingdom (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Horace Walpole, 4th Earl of Orford (British, London 1717–1797 London); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/368732"
+  },
+  {
+    "id": "193da785-c8b7-40ae-87e9-dcb2c3c4660b",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists the artist as \"Anonymous, French, 19th century\"; this is a nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/711351"
+  },
+  {
+    "id": "d20a7cb6-68d6-450f-b07f-7f7e115a02fa",
+    "countryCode": "826",
+    "country": "United Kingdom",
+    "label": "United Kingdom (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Isaac Ware (British, before 1704–1766 Hampstead); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/424114"
+  },
+  {
+    "id": "5041e90e-3534-4318-a863-129541b0108c",
+    "countryCode": "380",
+    "country": "Italy",
+    "label": "Italy (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Carlo Lasinio (Italian, Treviso 1759–1838 Pisa); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/766371"
+  },
+  {
+    "id": "e09847ec-6a62-409d-8d29-8f1c584523b9",
+    "countryCode": "276",
+    "country": "Germany",
+    "label": "Germany (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Mathais Beitler (German, Ansbach, active ca. 1582–1616); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/423441"
+  },
+  {
+    "id": "771c0c8c-903b-4f68-b279-bbbf054f6c75",
+    "countryCode": "380",
+    "country": "Italy",
+    "label": "Italy (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Michelangelo Pergolesi (Italian, active from 1760–died 1801); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/390254"
+  },
+  {
+    "id": "ca82dab3-563d-4f33-85d6-eea635e3e0dd",
+    "countryCode": "392",
+    "country": "Japan",
+    "label": "Japan (place of origin)",
+    "basis": "museum place of origin",
+    "note": "The Art Institute gives the place of origin as \"Japan\".",
+    "evidenceUrl": "https://www.artic.edu/artworks/32276"
+  },
+  {
+    "id": "fb3500f7-02af-4a74-931b-cf8c1c75a804",
+    "countryCode": "276",
+    "country": "Germany",
+    "label": "Germany (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists the artist as \"Anonymous, German, 18th century\"; this is a nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/383163"
+  },
+  {
+    "id": "90dfdd03-a6c2-4a30-b0f6-476c9e768cf3",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "Getty ULAN gives Hubert Robert's preferred nationality as French; the Rijksmuseum record states no place of production.",
+    "evidenceUrl": "https://vocab.getty.edu/page/ulan/500009558"
+  },
+  {
+    "id": "d6908fe9-ebd8-4fba-a4dc-615fad44d2be",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Jean Bernard Toro (French, Dijon 1672–1731 Toulon); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/343301"
+  },
+  {
+    "id": "ba522b14-519b-49d5-9ebe-1bc88119152d",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Georges de Feure (French, Paris 1868–1943 Paris); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/857903"
+  },
+  {
+    "id": "20d73ca2-bdfd-4932-bf1d-f1ba23d70914",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Gilles Paul Cauvet (French, Aix 1731–1788 Paris); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/341325"
+  },
+  {
+    "id": "2ffffa94-9220-4e4f-84c2-ec0699057cd4",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Georges de Feure (French, Paris 1868–1943 Paris); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/857911"
+  },
+  {
+    "id": "f5080dc7-0e2d-4290-8c2c-34da1bbbc2c3",
+    "countryCode": "826",
+    "country": "United Kingdom",
+    "label": "United Kingdom (place of origin)",
+    "basis": "museum place of origin",
+    "note": "The Art Institute gives the place of origin as \"England\".",
+    "evidenceUrl": "https://www.artic.edu/artworks/106764"
+  },
+  {
+    "id": "4e804fa3-fa3b-477a-92c9-7f02731c1836",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists the artist as \"Anonymous, French, 19th century\"; this is a nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/711275"
+  },
+  {
+    "id": "07953314-8f15-4a3c-9579-113d8c3f5425",
+    "countryCode": "826",
+    "country": "United Kingdom",
+    "label": "United Kingdom (place of creation)",
+    "basis": "place of creation",
+    "note": "The Met gives the place of creation as London, England.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/760270"
+  },
+  {
+    "id": "7dfc0acb-734a-4deb-935a-91155bf9c485",
+    "countryCode": "276",
+    "country": "Germany",
+    "label": "Germany (place of creation)",
+    "basis": "place of creation",
+    "note": "The Rijksmuseum gives the place of production as Frankfurt am Main.",
+    "evidenceUrl": "https://www.rijksmuseum.nl/nl/collectie/object/RP-P-OB-8110--ffd894718e8ebc48a00ee9a7c77d9dd8"
+  },
+  {
+    "id": "669fe3a6-ea83-4486-9be1-69ab0f8d3403",
+    "countryCode": "380",
+    "country": "Italy",
+    "label": "Italy (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists the artist as \"Anonymous, Italian, second half of the 16th century\"; this is a nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/363211"
+  },
+  {
+    "id": "95b0d0e9-4c41-471e-b3d2-73f4457d7882",
+    "countryCode": "203",
+    "country": "Czechia",
+    "label": "Czechia (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Wenceslaus Hollar (Bohemian, Prague 1607–1677 London); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/361075"
+  },
+  {
+    "id": "b3d181b4-8307-47e9-8d88-7a9b38953c2d",
+    "countryCode": "826",
+    "country": "United Kingdom",
+    "label": "United Kingdom (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Isaac Ware (British, before 1704–1766 Hampstead); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/424156"
+  },
+  {
+    "id": "18231094-1ba3-4b10-acf6-b4babb2efb9c",
+    "countryCode": "826",
+    "country": "United Kingdom",
+    "label": "United Kingdom (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Isaac Ware (British, before 1704–1766 Hampstead); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/424134"
+  },
+  {
+    "id": "7cdb65a1-3126-4d92-9591-b818507fdaea",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "Getty ULAN gives Jean Démosthène Dugourc's preferred nationality as French; the Rijksmuseum record states no place of production.",
+    "evidenceUrl": "https://vocab.getty.edu/page/ulan/500016967"
+  },
+  {
+    "id": "0262c784-1d42-48ac-a090-547f3fd7fa9b",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists the artist as \"Anonymous, French, 19th century\"; this is a nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/389910"
+  },
+  {
+    "id": "98468701-b0c4-4347-a15a-214c876fa56e",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists the artist as \"Anonymous, French, 20th century\"; this is a nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/423907"
+  },
+  {
+    "id": "780f6144-0825-4bc7-b0ab-153dd59cc09a",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists the artist as \"Anonymous, French, 20th century\"; this is a nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/423869"
+  },
+  {
+    "id": "46319254-2ae5-466a-bd24-56021f275c9e",
+    "countryCode": "156",
+    "country": "China",
+    "label": "China (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Lamqua (Chinese, 19th century); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/428541"
+  },
+  {
+    "id": "24107de1-85d9-4eb6-93b0-7b15317541cb",
+    "countryCode": "380",
+    "country": "Italy",
+    "label": "Italy (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists the artist as \"Anonymous, Italian, 17th century\"; this is a nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/389416"
+  },
+  {
+    "id": "c24e8ecc-2a84-4d1d-9f79-86991bff5240",
+    "countryCode": "826",
+    "country": "United Kingdom",
+    "label": "United Kingdom (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Isaac Ware (British, before 1704–1766 Hampstead); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/368862"
+  },
+  {
+    "id": "bea7b270-08d9-4373-967d-3a44dc8f30c5",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Delorme (French); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/341358"
+  },
+  {
+    "id": "4e6e9b77-52af-47d9-98fe-2d88a73395ac",
+    "countryCode": "380",
+    "country": "Italy",
+    "label": "Italy (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists the artist as \"Anonymous, Italian, 18th century\"; this is a nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/389840"
+  },
+  {
+    "id": "7e210610-a5c3-4c56-9c3a-34d37e6ff4b2",
+    "countryCode": "724",
+    "country": "Spain",
+    "label": "Spain (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Andrés de Melgar (Spanish, documented S. Domingo de la Calzada, died after 1554); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/337566"
+  },
+  {
+    "id": "d158e832-639e-48ce-b2e0-87aa23566576",
+    "countryCode": "276",
+    "country": "Germany",
+    "label": "Germany (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Daniel Hopfer (German, Kaufbeuren 1471–1536 Augsburg); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/373139"
+  },
+  {
+    "id": "c0c82371-04a2-442a-9052-1a241832684c",
+    "countryCode": "826",
+    "country": "United Kingdom",
+    "label": "United Kingdom (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Isaac Ware (British, before 1704–1766 Hampstead); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/368850"
+  },
+  {
+    "id": "d9929c68-38b1-49c8-99d7-0f220d204017",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Paul-Emile Brandt (Swiss, La Chaux-des-Fonds 1883–1952 Paris); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/361989"
+  },
+  {
+    "id": "39e593e7-ce7a-43b2-b02c-90a031cc817e",
+    "countryCode": "392",
+    "country": "Japan",
+    "label": "Japan (place of origin)",
+    "basis": "museum place of origin",
+    "note": "The Art Institute gives the place of origin as \"Japan\".",
+    "evidenceUrl": "https://www.artic.edu/artworks/25102"
+  },
+  {
+    "id": "dddeef7b-3ae7-4e4f-889d-d6108426a182",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Georges de Feure (French, Paris 1868–1943 Paris); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/857906"
+  },
+  {
+    "id": "4db0af4f-bfba-497f-be3a-b663bee862dc",
+    "countryCode": "826",
+    "country": "United Kingdom",
+    "label": "United Kingdom (place of creation)",
+    "basis": "place of creation",
+    "note": "The V&A gives the place of creation as London.",
+    "evidenceUrl": "https://collections.vam.ac.uk/item/O719471"
+  },
+  {
+    "id": "9c16c5b2-5b8c-44b8-8610-31ca7ad2f09d",
+    "countryCode": "826",
+    "country": "United Kingdom",
+    "label": "United Kingdom (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Horace Walpole, 4th Earl of Orford (British, London 1717–1797 London); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/368731"
+  },
+  {
+    "id": "d48e3381-148a-4fed-8e04-c4634f96aea1",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "Getty ULAN gives Etienne de Lavallée-Poussin's preferred nationality as French; the Rijksmuseum record states no place of production.",
+    "evidenceUrl": "https://vocab.getty.edu/page/ulan/500016110"
+  },
+  {
+    "id": "57e6828e-b180-4bcb-9a24-4a9dec36f9be",
+    "countryCode": "380",
+    "country": "Italy",
+    "label": "Italy (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Michelangelo Pergolesi (Italian, active from 1760–died 1801); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/390255"
+  },
+  {
+    "id": "54bdd46f-65a8-41f5-aad9-b86e3b3799be",
+    "countryCode": "826",
+    "country": "United Kingdom",
+    "label": "United Kingdom (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Sir William Chambers (British (born Sweden), Göteborg 1723–1796 London); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/364350"
+  },
+  {
+    "id": "0c3e0583-e30d-465d-9a84-e86447bb5be7",
+    "countryCode": "528",
+    "country": "Netherlands",
+    "label": "Netherlands (place of origin)",
+    "basis": "museum place of origin",
+    "note": "The Art Institute gives the place of origin as \"Holland\".",
+    "evidenceUrl": "https://www.artic.edu/artworks/44436"
+  },
+  {
+    "id": "5f268607-98ab-4282-985b-d54b26bc91c7",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (place of origin)",
+    "basis": "museum place of origin",
+    "note": "The Art Institute gives the place of origin as \"France\".",
+    "evidenceUrl": "https://www.artic.edu/artworks/106591"
+  },
+  {
+    "id": "1abfed8d-f05c-4ce4-a124-e591b1faca46",
+    "countryCode": "250",
+    "country": "France",
+    "label": "France (place of creation)",
+    "basis": "place of creation",
+    "note": "The Met gives the place of creation as Paris, France.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/746721"
+  },
+  {
+    "id": "6c3372ea-eb52-4979-886d-d6b40c5e18f4",
+    "countryCode": "156",
+    "country": "China",
+    "label": "China (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Lamqua (Chinese, 19th century); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/363840"
+  },
+  {
+    "id": "8552f2fb-6199-4d31-85c6-bf0f77354e21",
+    "countryCode": "826",
+    "country": "United Kingdom",
+    "label": "United Kingdom (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met lists Isaac Ware (British, before 1704–1766 Hampstead); this is the artist's nationality, not a stated place of creation.",
+    "evidenceUrl": "https://www.metmuseum.org/art/collection/search/369072"
+  },
+  {
+    "id": "bd0fe9a9-9cf0-43ab-b07c-7fe8f2985c17",
+    "countryCode": "203",
+    "country": "Czechia",
+    "label": "Czechia (place of origin)",
+    "basis": "museum place of origin",
+    "note": "The Art Institute gives the place of origin as \"Bohemia\".",
+    "evidenceUrl": "https://www.artic.edu/artworks/18653"
+  },
+  {
+    "id": "e382b1dc-1f81-47ff-bd35-78fb3bbde2df",
+    "countryCode": "826",
+    "country": "United Kingdom",
+    "label": "United Kingdom (regional attribution)",
+    "basis": "artist nationality only",
+    "note": "The Met describes Mewès and Davis as \"active London and Paris, from 1900\"; Getty ULAN gives the firm's nationality as British. No place of creation stated.",
+    "evidenceUrl": "https://vocab.getty.edu/page/ulan/500221758"
   }
 ]
