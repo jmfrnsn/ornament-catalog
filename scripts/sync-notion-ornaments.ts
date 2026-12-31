@@ -1,9 +1,11 @@
 import { loadEnvConfig } from "@next/env";
+import { seedSourcesFromExport } from "../lib/ornaments/export";
 import { syncNotionOrnamentSources } from "../lib/ornaments/notion-sync";
 
 loadEnvConfig(process.cwd());
 
 async function main() {
+  await seedSourcesFromExport();
   const result = await syncNotionOrnamentSources();
 
   console.log(

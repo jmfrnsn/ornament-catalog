@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { listSources } from "./repository";
+import { listSources, restoreSource } from "./repository";
 import type { Source } from "./schema";
 
 export const DEFAULT_ORNAMENT_EXPORT_PATH = path.join(
@@ -28,7 +28,7 @@ type ExportedSource = {
   updatedAt: string;
 };
 
-type OrnamentSourcesExport = {
+export type OrnamentSourcesExport = {
   schemaVersion: 1;
   counts: {
     total: number;
@@ -100,4 +100,41 @@ export async function writeOrnamentSourcesExport(
     absolutePath,
     snapshot,
   };
+}
+
+// CI starts from an empty SQLite file, so load the committed snapshot first.
+// Without this, every run would mint new source IDs and break /sources/[id] links and origins.json.
+export async function seedSourcesFromExport(exportPath = DEFAULT_ORNAMENT_EXPORT_PATH) {
+  const absolutePath = path.resolve(process.cwd(), exportPath);
+
+  if (!fs.existsSync(absolutePath)) {
+    return { restored: 0 };
+  }
+
+  const snapshot = JSON.parse(fs.readFileSync(absolutePath, "utf8")) as OrnamentSourcesExport;
+  let restored = 0;
+
+  for (const source of snapshot.sources ?? []) {
+    const added = await restoreSource({
+      id: source.id,
+      notionPageId: source.notionPageId,
+      title: source.title,
+      creator: source.creator,
+      year: source.year,
+      type: source.type,
+      era: source.era,
+      region: source.region,
+      url: source.url,
+      filePath: source.imageUrl,
+      status: source.status,
+      archivedAt: source.archivedAt,
+      notes: source.notes,
+      createdAt: source.createdAt,
+      updatedAt: source.updatedAt,
+    });
+
+    if (added) restored += 1;
+  }
+
+  return { restored };
 }
