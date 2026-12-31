@@ -24,6 +24,16 @@ const nextConfig: NextConfig = {
         hostname: "openaccess-cdn.clevelandart.org",
         pathname: "/**",
       },
+      {
+        protocol: "https",
+        hostname: "iiif.micr.io",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "framemark.vam.ac.uk",
+        pathname: "/collections/**",
+      },
     ],
   },
 };

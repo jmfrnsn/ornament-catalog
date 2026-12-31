@@ -65,7 +65,7 @@ export default async function OrnamentSourceDetailPage({
       <div className="mb-8">
         <Link
           href={catalogHref}
-          className="font-serif text-sm tracking-[-0.03em] text-ink/50 transition-colors hover:text-ink"
+          className="font-serif text-sm tracking-[-0.03em] text-ink/80 transition-colors hover:text-ink"
         >
           ← Catalog
         </Link>
@@ -83,7 +83,7 @@ export default async function OrnamentSourceDetailPage({
               className="object-contain"
             />
           ) : (
-            <div className="flex h-full items-center justify-center font-serif text-sm text-ink/40">
+            <div className="flex h-full items-center justify-center font-serif text-sm text-ink/80">
               No image
             </div>
           )}
@@ -93,7 +93,7 @@ export default async function OrnamentSourceDetailPage({
           <dl className="flex flex-col gap-4">
             {meta.map((entry) => (
               <div key={entry.label} className="flex flex-col gap-1">
-                <dt className="font-serif text-xs tracking-[-0.02em] text-ink/40">
+                <dt className="font-serif text-xs tracking-[-0.02em] text-ink/80">
                   {entry.label}
                 </dt>
                 <dd className="font-serif text-base text-ink">{entry.value}</dd>
