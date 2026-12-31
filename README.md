@@ -36,6 +36,14 @@ npm run daily-ornament-agent
 npm test
 ```
 
+## Research agent
+
+`research-agent/` is a standalone Node package (its own `package.json`, tests and lint) that gathers cited source passages from scholarly and archival APIs. It is excluded from the site's lint, type check and build. See [`research-agent/README.md`](research-agent/README.md).
+
+```bash
+cd research-agent && npm install && npm test
+```
+
 ## Deploy
 
 Host this repository as its own Vercel (or similar) project. The portfolio site links here via `NEXT_PUBLIC_ORNAMENTS_SITE_URL`.

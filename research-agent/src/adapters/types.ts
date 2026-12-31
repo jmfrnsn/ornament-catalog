@@ -1,0 +1,21 @@
+import type { Passage, SourceRecord, SubQuery } from "../schemas.js";
+
+export interface SourceAdapter {
+  id: string;
+  kind: "scholarly" | "archival";
+  search(q: SubQuery): Promise<SourceRecord[]>;
+  fetchPassages?(rec: SourceRecord, terms: string[]): Promise<Passage[]>;
+}
+
+/**
+ * Sources with no public API we may use. They appear in routing and in the
+ * Gaps section, but the pipeline never calls them; a person imports records by hand.
+ */
+export interface ManualImportSource {
+  id: string;
+  name: string;
+  kind: "scholarly" | "archival";
+  status: "manual import";
+  reason: string;
+  homepage: string;
+}

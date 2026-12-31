@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Standalone package with its own strict ESLint and TypeScript setup.
+    "research-agent/**",
   ]),
 ]);
 
