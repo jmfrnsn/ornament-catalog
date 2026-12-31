@@ -21,7 +21,7 @@ export default async function OrnamentsPage({
 }: OrnamentsPageProps) {
   const { embed } = await searchParams;
   const isEmbed = embed === "1";
-  const sources = listExportedSources({ view: "active" });
+  const sources = listExportedSources({ view: "active", withImage: true });
   const list = <SourceList sources={sources} embed={isEmbed} />;
 
   if (isEmbed) {

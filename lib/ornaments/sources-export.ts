@@ -42,6 +42,8 @@ export type SourceListFilters = {
   era?: string;
   type?: string;
   region?: string;
+  /** Leave out sources with no image, for the public catalog. */
+  withImage?: boolean;
 };
 
 export const ORNAMENT_SOURCES_EXPORT_PATH = path.join(
@@ -87,6 +89,7 @@ export function listExportedSources(
     if (filters.era && source.era !== filters.era) return false;
     if (filters.type && source.type !== filters.type) return false;
     if (filters.region && source.region !== filters.region) return false;
+    if (filters.withImage && !source.imageUrl) return false;
     return true;
   });
 }
