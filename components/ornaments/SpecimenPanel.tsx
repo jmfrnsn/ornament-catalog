@@ -20,7 +20,7 @@ function useIsPhone() {
   return useSyncExternalStore(subscribePhone, () => window.matchMedia(PHONE_QUERY).matches, () => false);
 }
 
-/** Shared right-hand panel for list, grid and globe. Esc closes it. */
+/** Shared right-hand panel for grid and globe. Esc closes it. */
 export function SpecimenPanel({
   label,
   onClose,
