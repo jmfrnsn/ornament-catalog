@@ -13,7 +13,7 @@ import { geographicDisplayMode, groupFigureOrigins, type OriginGroup } from "@/l
 import { createGeographyLabelLayout, geographyLabelConnector, projectGeographyLabels } from "@/lib/ornaments/geography-labels";
 import { geographyPinch, pinchGeographyCamera, rotateGeographyByPixels, type GeographyCamera, type GeographyPinch, type GeographyPoint } from "@/lib/ornaments/geography-camera";
 import { OrnamentImage } from "./OrnamentImage";
-import { SpecimenDetail, SpecimenPanel } from "./SpecimenPanel";
+import { SpecimenDetail, SpecimenPanel, useLingeringKey } from "./SpecimenPanel";
 import "./geography.css";
 
 const topology = world as unknown as Topology<{ countries: GeometryCollection<{ name: string }> }>;
@@ -199,7 +199,11 @@ function GeographyPanel({
   }
 
   const selectedGroup = groups.find((group) => group.region.code === selectedCode) ?? null;
-  const openItem = selectedGroup?.items.find((item) => item.figure.source.id === openItemId) ?? null;
+  // Remember region and item together so the panel closes with what it showed.
+  const shownKey = useLingeringKey(selectedGroup ? `${selectedGroup.region.code}|${openItemId ?? ""}` : null);
+  const [shownCode, shownItemId] = shownKey ? shownKey.split("|") : [null, null];
+  const shownGroup = groups.find((group) => group.region.code === shownCode) ?? null;
+  const openItem = shownGroup?.items.find((item) => item.figure.source.id === shownItemId) ?? null;
   function closePanel() {
     setSelectedCode(null);
     setOpenItemId(null);
@@ -414,18 +418,20 @@ function GeographyPanel({
           </div>
         </div>
 
-        {selectedGroup ? (
+        <div className="ornament-panel-slot">
+        {shownGroup ? (
           <SpecimenPanel
-            label={openItem ? openItem.figure.source.title : `${selectedGroup.region.name}, ${selectedGroup.items.length} ${selectedGroup.items.length === 1 ? "specimen" : "specimens"}`}
+            label={openItem ? openItem.figure.source.title : `${shownGroup.region.name}, ${shownGroup.items.length} ${shownGroup.items.length === 1 ? "specimen" : "specimens"}`}
             onClose={closePanel}
+            closing={!selectedGroup}
             onBack={openItem ? () => setOpenItemId(null) : undefined}
-            backLabel={selectedGroup.region.name}
+            backLabel={shownGroup.region.name}
           >
             {openItem ? (
-              <SpecimenDetail figure={openItem.figure} embed={embed} />
+              <SpecimenDetail key={openItem.figure.source.id} figure={openItem.figure} embed={embed} />
             ) : (
-              <ul className="ornament-panel-rows" data-testid={`region-items-${selectedGroup.region.code}`}>
-                {selectedGroup.items.map(({ figure }, index) => (
+              <ul className="ornament-panel-rows" data-testid={`region-items-${shownGroup.region.code}`}>
+                {shownGroup.items.map(({ figure }, index) => (
                   <li key={figure.source.id}>
                     <button type="button" className="ornament-panel-row" onClick={() => setOpenItemId(figure.source.id)}>
                       <span className="ornament-index-list-num">{index + 1}</span>
@@ -443,6 +449,7 @@ function GeographyPanel({
             )}
           </SpecimenPanel>
         ) : null}
+        </div>
       </div>
     </section>
   );
