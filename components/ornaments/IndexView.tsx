@@ -8,7 +8,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArchiveSourceButton } from "@/components/ornaments/ArchiveSourceButton";
 import { IndexListView } from "@/components/ornaments/IndexListView";
 import { OrnamentImage } from "@/components/ornaments/OrnamentImage";
-import { isPlainClick, SpecimenDetail, SpecimenPanel } from "@/components/ornaments/SpecimenPanel";
+import { isPlainClick, SpecimenDetail, SpecimenPanel, useLingeringKey } from "@/components/ornaments/SpecimenPanel";
 import type { OrnamentFigure } from "@/lib/ornaments/figure-catalog";
 import { geographicDisplayMode, groupFigureOrigins } from "@/lib/ornaments/geography";
 
@@ -198,6 +198,8 @@ export function IndexView({
   }, [eraFilter, figures]);
 
   const openFigure = visibleFigures.find((figure) => figure.source.id === openId) ?? null;
+  const shownId = useLingeringKey(openFigure?.source.id ?? null);
+  const shownFigure = visibleFigures.find((figure) => figure.source.id === shownId) ?? null;
   const count = visibleFigures.length;
   const geographyLabel = useMemo(
     () => geographicDisplayMode(groupFigureOrigins(visibleFigures).groups) === "globe" ? "Globe" : "Map",
@@ -386,11 +388,13 @@ export function IndexView({
                     />
                   ))}
                 </div>
-                {openFigure ? (
-                  <SpecimenPanel label={openFigure.source.title} onClose={closePanel}>
-                    <SpecimenDetail figure={openFigure} embed={embed} />
-                  </SpecimenPanel>
-                ) : null}
+                <div className="ornament-panel-slot">
+                  {shownFigure ? (
+                    <SpecimenPanel label={shownFigure.source.title} onClose={closePanel} closing={!openFigure}>
+                      <SpecimenDetail key={shownFigure.source.id} figure={shownFigure} embed={embed} />
+                    </SpecimenPanel>
+                  ) : null}
+                </div>
               </div>
             </motion.div>
           )}

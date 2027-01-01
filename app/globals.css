@@ -225,22 +225,23 @@ html {
 :root {
   /* Shared by the list header row and the panel bar so their rules line up */
   --panel-bar-height: 2.75rem;
+  --panel-width: min(42vw, 36rem);
+  --panel-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --panel-duration: 420ms;
 }
 
-.ornament-index-list {
-  --index-list-preview: min(40vw, 32rem);
-  width: 100%;
-}
+.ornament-index-list { width: 100%; }
 
 .ornament-index-list-frame {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 0px;
   align-items: stretch;
   border-left: 1px solid var(--index-rule);
   border-bottom: 1px solid var(--index-rule);
+  transition: grid-template-columns var(--panel-duration) var(--panel-ease);
 }
-.ornament-index-list-frame.is-open { grid-template-columns: minmax(0, 1fr) var(--index-list-preview); }
-.ornament-index-list-frame > .ornament-panel { border-right: 1px solid var(--index-rule); }
+.ornament-index-list-frame.is-open { grid-template-columns: minmax(0, 1fr) var(--panel-width); }
+.ornament-index-list-frame .ornament-panel { border-right: 1px solid var(--index-rule); }
 
 .ornament-index-list-main {
   min-width: 0;
@@ -422,12 +423,21 @@ html {
 .ornament-index-list-row.is-open .ornament-index-list-num { color: var(--ink); }
 
 /* Right-hand panel shared by list, grid and globe */
-.ornament-index-split { display: grid; grid-template-columns: minmax(0, 1fr); }
-.ornament-index-split.is-open { grid-template-columns: minmax(0, 1fr) min(40vw, 32rem); }
-.ornament-index-split > .ornament-panel {
+.ornament-index-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 0px;
+  transition: grid-template-columns var(--panel-duration) var(--panel-ease);
+}
+.ornament-index-split.is-open { grid-template-columns: minmax(0, 1fr) var(--panel-width); }
+.ornament-index-split .ornament-panel {
   border-right: 1px solid var(--index-rule);
   border-bottom: 1px solid var(--index-rule);
 }
+
+/* The column opens like a drawer: the panel keeps its full width and the
+   slot reveals it, so text never reflows mid-slide. clip keeps sticky working. */
+.ornament-panel-slot { min-width: 0; overflow-x: clip; }
+.ornament-panel-slot > .ornament-panel:not(.is-sheet) { width: var(--panel-width); }
 
 .ornament-panel {
   position: sticky;
@@ -472,19 +482,23 @@ html {
 .ornament-panel-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 /* The image takes whatever height the text leaves, so the panel never ends in blank space. */
 .ornament-panel-detail { display: flex; flex-direction: column; height: 100%; }
-.ornament-panel-head {
+.ornament-panel-detail,
+.ornament-panel-rows { animation: panel-content-in 320ms var(--panel-ease) both; }
+@keyframes panel-content-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+.ornament-panel-image { position: relative; flex: 1 1 auto; min-height: 20rem; margin: 1rem; }
+.ornament-panel-foot {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
-  padding: 1.25rem 1.5rem 0;
+  gap: 1.1rem;
+  padding: 1.1rem 1.5rem 1.35rem;
+  border-top: 1px solid var(--index-rule);
 }
-.ornament-panel-image { position: relative; flex: 1 1 auto; min-height: 16rem; margin: 1.25rem 1.5rem; }
 .ornament-panel-meta {
   display: grid;
-  padding: 1.25rem 1.5rem 1.5rem;
-  border-top: 1px solid var(--index-rule);
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.9rem 1.5rem;
+  gap: 0.8rem 1.5rem;
 }
 .ornament-panel-meta > div { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
 .ornament-panel-meta > .is-wide { grid-column: 1 / -1; }
@@ -525,7 +539,9 @@ html {
 .ornament-panel-row .ornament-index-list-num { text-align: left; }
 
 @media (max-width: 767px) {
+  .ornament-index-split,
   .ornament-index-split.is-open { grid-template-columns: minmax(0, 1fr); }
+  .ornament-panel-slot { display: none; }
   .ornament-index-list-lead { grid-template-columns: 2rem 2.5rem; column-gap: 0.5rem; }
 }
 
@@ -539,12 +555,30 @@ html {
   border-top: 1px solid var(--index-rule);
   border-radius: 6px 6px 0 0;
   box-shadow: 0 -12px 32px #27301c24;
+  animation: sheet-in var(--panel-duration) var(--panel-ease) both;
 }
+.ornament-panel.is-sheet.is-closing { animation: sheet-out var(--panel-duration) var(--panel-ease) both; }
 .ornament-panel-scrim {
   position: fixed;
   inset: 0;
   z-index: 49;
   background: color-mix(in srgb, var(--ink) 28%, transparent);
+  animation: scrim-in var(--panel-duration) var(--panel-ease) both;
+}
+.ornament-panel-scrim.is-closing { animation: scrim-out var(--panel-duration) var(--panel-ease) both; pointer-events: none; }
+@keyframes sheet-in { from { transform: translateY(100%); } }
+@keyframes sheet-out { to { transform: translateY(100%); } }
+@keyframes scrim-in { from { opacity: 0; } }
+@keyframes scrim-out { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ornament-index-split,
+  .ornament-index-list-frame,
+  .ornament-geo-layout { transition: none; }
+  .ornament-panel-detail,
+  .ornament-panel-rows,
+  .ornament-panel.is-sheet,
+  .ornament-panel-scrim { animation: none; }
 }
 
 /* Full record page: plate left, the panel's meta language right */

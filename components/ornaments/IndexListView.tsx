@@ -6,7 +6,7 @@ import { motion } from "motion/react";
 
 import { ArchiveSourceButton } from "@/components/ornaments/ArchiveSourceButton";
 import { OrnamentImage } from "@/components/ornaments/OrnamentImage";
-import { isPlainClick, SpecimenDetail, SpecimenPanel } from "@/components/ornaments/SpecimenPanel";
+import { isPlainClick, SpecimenDetail, SpecimenPanel, useLingeringKey } from "@/components/ornaments/SpecimenPanel";
 import {
   SlidingHighlightList,
   useSlidingHighlight,
@@ -145,6 +145,8 @@ export function IndexListView({
 }: IndexListViewProps) {
   const [openId, setOpenId] = useState<string | null>(null);
   const openFigure = figures.find((figure) => figure.source.id === openId) ?? null;
+  const shownId = useLingeringKey(openFigure?.source.id ?? null);
+  const shownFigure = figures.find((figure) => figure.source.id === shownId) ?? null;
   const closePanel = useCallback(() => setOpenId(null), []);
 
   return (
@@ -175,11 +177,13 @@ export function IndexListView({
           </SlidingHighlightList>
         </div>
 
-        {openFigure ? (
-          <SpecimenPanel label={openFigure.source.title} onClose={closePanel}>
-            <SpecimenDetail figure={openFigure} embed={embed} />
-          </SpecimenPanel>
-        ) : null}
+        <div className="ornament-panel-slot">
+          {shownFigure ? (
+            <SpecimenPanel label={shownFigure.source.title} onClose={closePanel} closing={!openFigure}>
+              <SpecimenDetail key={shownFigure.source.id} figure={shownFigure} embed={embed} />
+            </SpecimenPanel>
+          ) : null}
+        </div>
       </div>
     </div>
   );

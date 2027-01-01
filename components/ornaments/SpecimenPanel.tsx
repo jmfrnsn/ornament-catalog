@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
 import { OrnamentImage } from "@/components/ornaments/OrnamentImage";
@@ -9,6 +9,24 @@ import type { OrnamentFigure } from "@/lib/ornaments/figure-catalog";
 import { specimenMeta } from "@/lib/ornaments/specimen-meta";
 
 const PHONE_QUERY = "(max-width: 767px)";
+const PANEL_FIELDS = new Set(["By", "Date", "Origin"]);
+/** Matches the close transition in globals.css. */
+const PANEL_EXIT_MS = 420;
+
+/**
+ * Keeps the last open key for the length of the close transition, so the
+ * panel can slide out with its content instead of vanishing.
+ */
+export function useLingeringKey(key: string | null) {
+  const [shown, setShown] = useState(key);
+  if (key !== null && key !== shown) setShown(key);
+  useEffect(() => {
+    if (key !== null) return;
+    const timer = window.setTimeout(() => setShown(null), PANEL_EXIT_MS);
+    return () => window.clearTimeout(timer);
+  }, [key]);
+  return shown;
+}
 
 function subscribePhone(onChange: () => void) {
   const query = window.matchMedia(PHONE_QUERY);
@@ -29,12 +47,15 @@ export function SpecimenPanel({
   onClose,
   onBack,
   backLabel,
+  closing = false,
   children,
 }: {
   label: string;
   onClose: () => void;
   onBack?: () => void;
   backLabel?: string;
+  /** True while the panel plays its close transition. */
+  closing?: boolean;
   children: ReactNode;
 }) {
   useEffect(() => {
@@ -74,7 +95,7 @@ export function SpecimenPanel({
   }, [isSheet]);
 
   const panel = (
-    <aside ref={panelRef} className={`ornament-panel${isSheet ? " is-sheet" : ""}`} aria-label={label} data-testid="specimen-panel">
+    <aside ref={panelRef} className={`ornament-panel${isSheet ? " is-sheet" : ""}${closing ? " is-closing" : ""}`} aria-label={label} data-testid="specimen-panel">
       <div className="ornament-panel-bar">
         {onBack ? (
           <button type="button" className="ornament-panel-action" aria-label={`Back to ${backLabel}`} onClick={onBack}>
@@ -98,7 +119,7 @@ export function SpecimenPanel({
   if (!isSheet) return panel;
   return createPortal(
     <>
-      <div className="ornament-panel-scrim" aria-hidden onClick={onClose} />
+      <div className={`ornament-panel-scrim${closing ? " is-closing" : ""}`} aria-hidden onClick={onClose} />
       {panel}
     </>,
     document.body,
@@ -107,22 +128,13 @@ export function SpecimenPanel({
 
 export function SpecimenDetail({ figure, embed = false }: { figure: OrnamentFigure; embed?: boolean }) {
   const { source } = figure;
-  const meta = specimenMeta(figure);
+  // The panel keeps the essentials; era shows in the filters and the collection in its link.
+  const meta = specimenMeta(figure).filter(
+    (entry) => PANEL_FIELDS.has(entry.label) || (entry.label === "Collection" && !source.url),
+  );
 
   return (
     <article className="ornament-panel-detail" data-testid={`specimen-detail-${source.id}`}>
-      <header className="ornament-panel-head">
-        <div className="ornament-panel-links">
-          <Link href={`/sources/${source.id}${embed ? "?embed=1" : ""}`} className="ornament-panel-link">
-            Open full page →
-          </Link>
-          {source.url ? (
-            <a href={source.url} target="_blank" rel="noreferrer" className="ornament-panel-link">
-              {source.type || "Source"} ↗
-            </a>
-          ) : null}
-        </div>
-      </header>
       <div className="ornament-panel-image">
         {source.imageUrl ? (
           <OrnamentImage
@@ -130,19 +142,31 @@ export function SpecimenDetail({ figure, embed = false }: { figure: OrnamentFigu
             src={source.imageUrl}
             alt={source.title}
             fill
-            sizes="(max-width: 767px) 90vw, 60vw"
+            sizes="(max-width: 767px) 90vw, 40vw"
             className="object-contain"
           />
         ) : null}
       </div>
-      <dl className="ornament-panel-meta">
-        {meta.map((entry) => (
-          <div key={entry.label} className={entry.label === "By" ? "is-wide" : undefined}>
-            <dt>{entry.label}</dt>
-            <dd>{entry.value}</dd>
-          </div>
-        ))}
-      </dl>
+      <footer className="ornament-panel-foot">
+        <dl className="ornament-panel-meta">
+          {meta.map((entry) => (
+            <div key={entry.label} className={entry.label === "By" ? "is-wide" : undefined}>
+              <dt>{entry.label}</dt>
+              <dd>{entry.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="ornament-panel-links">
+          <Link href={`/sources/${source.id}${embed ? "?embed=1" : ""}`} className="ornament-panel-link">
+            Full page →
+          </Link>
+          {source.url ? (
+            <a href={source.url} target="_blank" rel="noreferrer" className="ornament-panel-link">
+              {source.type || "Source"} ↗
+            </a>
+          ) : null}
+        </div>
+      </footer>
     </article>
   );
 }
