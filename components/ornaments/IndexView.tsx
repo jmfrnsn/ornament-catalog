@@ -336,8 +336,6 @@ export function IndexView({
                 onArchiveChange={onArchiveChange}
                 reduceMotion={reduceMotion}
                 embed={embed}
-                openId={openFigure?.source.id ?? null}
-                onOpen={setOpenId}
               />
             </motion.div>
           ) : display === "geography" ? (
