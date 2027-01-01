@@ -5,8 +5,8 @@ import { display, mono, serif } from "@/lib/site-fonts";
 
 export const metadata: Metadata = {
   title: {
-    default: "Ornaments",
-    template: "%s — Ornaments",
+    default: "Ornament Research Catalog",
+    template: "%s · Ornament Research Catalog",
   },
   description: "A catalog of historical ornament sources.",
 };

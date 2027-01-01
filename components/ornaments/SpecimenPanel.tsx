@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 
 import { OrnamentImage } from "@/components/ornaments/OrnamentImage";
 import type { OrnamentFigure } from "@/lib/ornaments/figure-catalog";
-import { locateFigure } from "@/lib/ornaments/geography";
+import { specimenMeta } from "@/lib/ornaments/specimen-meta";
 
 const PHONE_QUERY = "(max-width: 767px)";
 
@@ -105,23 +105,9 @@ export function SpecimenPanel({
   );
 }
 
-function originText(figure: OrnamentFigure) {
-  const { region, attribution } = locateFigure(figure);
-  if (!region) return "Not stated";
-  return attribution?.basis && attribution.basis !== "Catalog region"
-    ? `${region.name}, ${attribution.basis}`
-    : region.name;
-}
-
 export function SpecimenDetail({ figure, embed = false }: { figure: OrnamentFigure; embed?: boolean }) {
   const { source } = figure;
-  const meta = [
-    { label: "By", value: source.creator },
-    { label: "Date", value: source.year },
-    { label: "Era", value: source.era },
-    { label: "Origin", value: originText(figure) },
-    { label: "Collection", value: source.type },
-  ].filter((entry) => entry.value?.trim());
+  const meta = specimenMeta(figure);
 
   return (
     <article className="ornament-panel-detail" data-testid={`specimen-detail-${source.id}`}>

@@ -32,13 +32,13 @@ function shortEra(era: string) {
     era
       .replace(/\s*\([^)]*\)\s*/g, "")
       .replace(/\.$/, "")
-      .trim() || "—"
+      .trim() || "Unknown"
   );
 }
 
 function cellText(value: string | null | undefined) {
   const trimmed = value?.trim();
-  return trimmed ? trimmed : "—";
+  return trimmed ? trimmed : "Unknown";
 }
 
 function IndexListRow({

@@ -8,7 +8,7 @@ import { listExportedSources } from "@/lib/ornaments/sources-export";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Ornaments",
+  title: { absolute: "Ornament Research Catalog" },
   description: "A catalog of historical ornament sources.",
 };
 

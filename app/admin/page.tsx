@@ -9,7 +9,7 @@ import {
 } from "@/lib/ornaments/admin-auth";
 
 export const metadata: Metadata = {
-  title: "Access — Ornaments — Jade Franson",
+  title: "Access",
   robots: {
     index: false,
     follow: false,

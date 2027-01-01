@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { OrnamentEmbedScope } from "@/components/ornaments/OrnamentEmbedScope";
 import { OrnamentImage } from "@/components/ornaments/OrnamentImage";
 import { OrnamentLayout } from "@/components/ornaments/OrnamentLayout";
+import { toOrnamentFigures } from "@/lib/ornaments/figure-catalog";
+import { specimenMeta } from "@/lib/ornaments/specimen-meta";
 import {
   getExportedSource,
   loadOrnamentSourcesExport,
@@ -31,7 +33,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: ``,
+    title: source.title,
     description: `${source.creator}, ${source.year}. ${source.era}${
       source.region ? `, ${source.region}` : ""
     }.`,
@@ -50,66 +52,53 @@ export default async function OrnamentSourceDetailPage({
     notFound();
   }
 
-  const meta = [
-    { label: "Creator", value: source.creator },
-    { label: "Date", value: source.year },
-    { label: "Era", value: source.era },
-    { label: "Region", value: source.region },
-    { label: "Collection", value: source.type },
-  ].filter((entry) => Boolean(entry.value));
-
+  const [figure] = toOrnamentFigures([source]);
+  const meta = specimenMeta(figure);
   const catalogHref = isEmbed ? "/?embed=1" : "/";
 
   const body = (
-    <OrnamentLayout title={source.title} embed={isEmbed}>
-      <div className="mb-8">
-        <Link
-          href={catalogHref}
-          className="font-serif text-sm tracking-[-0.03em] text-ink/80 transition-colors hover:text-ink"
-        >
-          ← Catalog
+    <OrnamentLayout embed={isEmbed}>
+      <nav className="mb-8 font-mono text-[11px] font-light uppercase leading-[1.55] tracking-[0.06em] md:mb-10">
+        <Link href={catalogHref} className="text-ink/80 transition-colors hover:text-ink">
+          ← Ornament Research Catalog
         </Link>
-      </div>
+      </nav>
 
-      <article className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14">
-        <div className="relative aspect-[4/5] w-full overflow-hidden bg-transparent">
+      <article className="ornament-record">
+        <div className="ornament-record-image">
           {source.imageUrl ? (
             <OrnamentImage
               src={source.imageUrl}
               alt={source.title}
-              fill
+              width={0}
+              height={0}
               priority
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-contain"
+              sizes="(max-width: 1024px) 100vw, 55vw"
+              className="h-auto max-h-[70svh] w-full object-contain object-left-top lg:max-h-[78svh] lg:w-auto lg:max-w-full"
             />
           ) : (
-            <div className="flex h-full items-center justify-center font-serif text-sm text-ink/80">
-              No image
-            </div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-ink/80">No image</p>
           )}
         </div>
 
-        <div className="flex flex-col gap-8">
-          <dl className="flex flex-col gap-4">
+        <div className="ornament-record-body">
+          <h1 className="font-serif text-2xl leading-[1.15] tracking-[-0.03em] text-ink text-balance md:text-[2rem]">
+            {source.title}
+          </h1>
+          <dl className="ornament-panel-meta">
             {meta.map((entry) => (
-              <div key={entry.label} className="flex flex-col gap-1">
-                <dt className="font-serif text-xs tracking-[-0.02em] text-ink/80">
-                  {entry.label}
-                </dt>
-                <dd className="font-serif text-base text-ink">{entry.value}</dd>
+              <div key={entry.label} className={entry.label === "By" ? "is-wide" : undefined}>
+                <dt>{entry.label}</dt>
+                <dd>{entry.value}</dd>
               </div>
             ))}
           </dl>
-
           {source.url ? (
-            <a
-              href={source.url}
-              target="_blank"
-              rel="noreferrer"
-              className="font-serif text-sm tracking-[-0.03em] text-ink underline decoration-ink/25 underline-offset-4 transition-colors hover:decoration-ink"
-            >
-              View object →
-            </a>
+            <div className="ornament-panel-links">
+              <a href={source.url} target="_blank" rel="noreferrer" className="ornament-panel-link">
+                {source.type || "Source"} ↗
+              </a>
+            </div>
           ) : null}
         </div>
       </article>

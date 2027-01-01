@@ -29,6 +29,22 @@ body {
   color: var(--ink);
 }
 
+html {
+  scrollbar-color: color-mix(in srgb, var(--ink) 28%, transparent) var(--paper);
+}
+
+::selection {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.font-mono { font-variant-numeric: tabular-nums; }
+
 .font-display {
   font-family: var(--font-display), "Snell Roundhand", cursive;
 }
@@ -126,7 +142,8 @@ body {
 
 .ornament-index-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  /* Two columns even on phones so plates stay specimen-sized */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0;
   background-color: transparent;
   border-left: 1px solid var(--index-rule);
@@ -161,6 +178,8 @@ body {
   .ornament-index-head { grid-template-columns: 1fr; }
   .ornament-index-head-cell.is-flush-left { padding-left: 1.5rem; }
   .ornament-index-display { grid-column: 1 / -1; padding-bottom: .75rem; }
+  .ornament-index-cell { border-right: 1px solid var(--index-rule); }
+  .ornament-index-cell:nth-child(2n) { border-right: none; }
   [data-ornament-embed] .ornament-index-head { grid-template-columns: 1fr; }
 }
 
@@ -471,6 +490,7 @@ body {
 .ornament-panel-meta > .is-wide { grid-column: 1 / -1; }
 .ornament-panel-meta dt,
 .ornament-panel-link {
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 10px;
   font-weight: 300;
   letter-spacing: 0.06em;
@@ -525,4 +545,20 @@ body {
   inset: 0;
   z-index: 49;
   background: color-mix(in srgb, var(--ink) 28%, transparent);
+}
+
+/* Full record page: plate left, the panel's meta language right */
+.ornament-record {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+.ornament-record-image { width: 100%; }
+.ornament-record-body { display: flex; flex-direction: column; gap: 1.75rem; }
+.ornament-record-body .ornament-panel-meta { padding: 1.5rem 0 0; }
+@media (min-width: 1024px) {
+  /* Image column hugs the plate so portrait and landscape both sit beside the text */
+  .ornament-record { grid-template-columns: minmax(0, max-content) minmax(18rem, 26rem); gap: 4rem; }
+  .ornament-record-body { position: sticky; top: 2rem; }
 }
