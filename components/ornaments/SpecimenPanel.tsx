@@ -23,7 +23,6 @@ function useIsPhone() {
 
 /**
  * Shared right-hand panel for list, grid and globe. Esc closes it.
- * Without onClose it is a passive preview: no close control and no phone sheet.
  */
 export function SpecimenPanel({
   label,
@@ -33,13 +32,12 @@ export function SpecimenPanel({
   children,
 }: {
   label: string;
-  onClose?: () => void;
+  onClose: () => void;
   onBack?: () => void;
   backLabel?: string;
   children: ReactNode;
 }) {
   useEffect(() => {
-    if (!onClose) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
     };
@@ -47,7 +45,7 @@ export function SpecimenPanel({
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  const isSheet = useIsPhone() && Boolean(onClose);
+  const isSheet = useIsPhone();
   const panelRef = useRef<HTMLElement>(null);
   // A sticky panel starts below the page header, then rises to the top as the page
   // scrolls. Sizing it to the visible space keeps its bottom on the viewport edge.
@@ -76,7 +74,7 @@ export function SpecimenPanel({
   }, [isSheet]);
 
   const panel = (
-    <aside ref={panelRef} className={`ornament-panel${isSheet ? " is-sheet" : ""}${onClose ? "" : " is-preview"}`} aria-label={label} data-testid="specimen-panel">
+    <aside ref={panelRef} className={`ornament-panel${isSheet ? " is-sheet" : ""}`} aria-label={label} data-testid="specimen-panel">
       <div className="ornament-panel-bar">
         {onBack ? (
           <button type="button" className="ornament-panel-action" onClick={onBack}>
@@ -85,16 +83,14 @@ export function SpecimenPanel({
         ) : (
           <span className="ornament-panel-title">{label}</span>
         )}
-        {onClose ? (
-          <button
-            type="button"
-            className="ornament-panel-action"
-            aria-label="Close panel"
-            onClick={onClose}
-          >
-            Close
-          </button>
-        ) : null}
+        <button
+          type="button"
+          className="ornament-panel-action"
+          aria-label="Close panel"
+          onClick={onClose}
+        >
+          Close
+        </button>
       </div>
       <div className="ornament-panel-body">{children}</div>
     </aside>
