@@ -82,7 +82,7 @@ function IndexListRow({
       <Link
         ref={linkRef}
         href={sourceHref(figure.source.id, embed)}
-        className="ornament-index-list-link relative z-[1] origin-center transition-transform duration-150 ease-out active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100"
+        className="ornament-index-list-link relative z-[1]"
         aria-current={open ? "true" : undefined}
         aria-label={figure.source.title}
         onMouseEnter={activate}
