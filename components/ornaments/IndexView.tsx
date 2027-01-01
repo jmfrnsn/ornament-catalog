@@ -387,7 +387,7 @@ export function IndexView({
                 </div>
                 {openFigure ? (
                   <SpecimenPanel label="Specimen" onClose={closePanel}>
-                    <SpecimenDetail figure={openFigure} />
+                    <SpecimenDetail figure={openFigure} embed={embed} />
                   </SpecimenPanel>
                 ) : null}
               </div>

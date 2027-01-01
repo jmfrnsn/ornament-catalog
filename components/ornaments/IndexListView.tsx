@@ -6,6 +6,7 @@ import { motion } from "motion/react";
 
 import { ArchiveSourceButton } from "@/components/ornaments/ArchiveSourceButton";
 import { OrnamentImage } from "@/components/ornaments/OrnamentImage";
+import { isPlainClick, SpecimenDetail, SpecimenPanel } from "@/components/ornaments/SpecimenPanel";
 import {
   SlidingHighlightList,
   useSlidingHighlight,
@@ -44,15 +45,19 @@ function IndexListRow({
   figure,
   index,
   selected,
+  pinned,
   isAdmin,
   reduceMotion,
   embed,
   onActivate,
+  onPin,
   onArchiveChange,
 }: {
   figure: OrnamentFigure;
   index: number;
   selected: boolean;
+  pinned: boolean;
+  onPin: () => void;
   isAdmin: boolean;
   reduceMotion: boolean;
   embed: boolean;
@@ -81,16 +86,21 @@ function IndexListRow({
       }}
       className={`ornament-index-list-row group relative ${
         selected ? "is-active" : ""
-      }`}
+      }${pinned ? " is-open" : ""}`}
     >
       <Link
         ref={linkRef}
         href={sourceHref(figure.source.id, embed)}
         className="ornament-index-list-link relative z-[1] origin-center transition-transform duration-150 ease-out active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100"
-        aria-current={selected ? "true" : undefined}
+        aria-current={pinned ? "true" : undefined}
         aria-label={figure.source.title}
         onMouseEnter={activate}
         onFocus={activate}
+        onClick={(event) => {
+          if (!isPlainClick(event)) return;
+          event.preventDefault();
+          onPin();
+        }}
       >
         <span className="ornament-index-list-lead">
           <span className="ornament-index-list-num">{index + 1}</span>
@@ -156,8 +166,13 @@ export function IndexListView({
     }
   }, [activeId, figures]);
 
+  // Hover previews a row in the panel; a click pins it there until closed.
+  const [pinnedId, setPinnedId] = useState<string | null>(null);
+
   const active =
     figures.find((figure) => figure.source.id === activeId) ?? figures[0] ?? null;
+  const pinned = figures.find((figure) => figure.source.id === pinnedId) ?? null;
+  const shown = pinned ?? active;
 
   return (
     <div className="ornament-index-list">
@@ -177,43 +192,26 @@ export function IndexListView({
                 figure={figure}
                 index={index}
                 selected={figure.source.id === active?.source.id}
+                pinned={figure.source.id === pinned?.source.id}
                 isAdmin={isAdmin}
                 reduceMotion={reduceMotion}
                 embed={embed}
                 onActivate={() => setActiveId(figure.source.id)}
+                onPin={() => setPinnedId(figure.source.id === pinned?.source.id ? null : figure.source.id)}
                 onArchiveChange={onArchiveChange}
               />
             ))}
           </SlidingHighlightList>
         </div>
 
-        <aside className="ornament-index-list-preview" aria-live="polite">
-          {active ? (
-            <Link
-              href={sourceHref(active.source.id, embed)}
-              className="ornament-index-list-preview-inner"
-            >
-              <div className="relative min-h-0 flex-1">
-                {active.source.imageUrl ? (
-                  <OrnamentImage
-                    src={active.source.imageUrl}
-                    alt={active.source.title}
-                    fill
-                    sizes="(max-width: 1024px) 40vw, 28vw"
-                    className="object-contain"
-                  />
-                ) : (
-                  <div className="flex h-full items-center justify-center font-mono text-[11px] text-ink/80">
-                    —
-                  </div>
-                )}
-              </div>
-              <p className="mt-4 shrink-0 font-mono text-[11px] font-light uppercase tracking-[0.08em] text-ink/80">
-                {active.source.year?.trim() || "—"}
-              </p>
-            </Link>
-          ) : null}
-        </aside>
+        {shown ? (
+          <SpecimenPanel
+            label={pinned ? "Specimen" : "Preview"}
+            onClose={pinned ? () => setPinnedId(null) : undefined}
+          >
+            <SpecimenDetail figure={shown} embed={embed} />
+          </SpecimenPanel>
+        ) : null}
       </div>
     </div>
   );
