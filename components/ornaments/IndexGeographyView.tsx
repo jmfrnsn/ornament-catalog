@@ -25,6 +25,7 @@ const clamp = (value: number, min: number, max: number) => Math.min(max, Math.ma
 
 type Props = {
   figures: OrnamentFigure[];
+  embed?: boolean;
 };
 type SafariGestureEvent = Event & { clientX: number; clientY: number; scale: number };
 
@@ -55,7 +56,7 @@ export function IndexGeographyView(props: Props) {
 }
 
 function GeographyPanel({
-  groups, mode,
+  groups, mode, embed,
 }: Props & ReturnType<typeof groupFigureOrigins> & { mode: "globe" | "map" }) {
   const id = useId();
   const [{ width: WIDTH, height: HEIGHT, measured }, setSize] = useState({ width: 840, height: 580, measured: false });
@@ -421,7 +422,7 @@ function GeographyPanel({
             backLabel={selectedGroup.region.name}
           >
             {openItem ? (
-              <SpecimenDetail figure={openItem.figure} />
+              <SpecimenDetail figure={openItem.figure} embed={embed} />
             ) : (
               <ul className="ornament-panel-rows" data-testid={`region-items-${selectedGroup.region.code}`}>
                 {selectedGroup.items.map(({ figure }, index) => (
