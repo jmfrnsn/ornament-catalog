@@ -77,12 +77,11 @@ export function SpecimenPanel({
     <aside ref={panelRef} className={`ornament-panel${isSheet ? " is-sheet" : ""}`} aria-label={label} data-testid="specimen-panel">
       <div className="ornament-panel-bar">
         {onBack ? (
-          <button type="button" className="ornament-panel-action" onClick={onBack}>
-            ← {backLabel}
+          <button type="button" className="ornament-panel-action" aria-label={`Back to ${backLabel}`} onClick={onBack}>
+            ←
           </button>
-        ) : (
-          <span className="ornament-panel-title">{label}</span>
-        )}
+        ) : null}
+        <h2 className="ornament-panel-title" title={label}>{label}</h2>
         <button
           type="button"
           className="ornament-panel-action"
@@ -127,7 +126,6 @@ export function SpecimenDetail({ figure, embed = false }: { figure: OrnamentFigu
   return (
     <article className="ornament-panel-detail" data-testid={`specimen-detail-${source.id}`}>
       <header className="ornament-panel-head">
-        <h2 className="ornament-panel-heading">{source.title}</h2>
         <div className="ornament-panel-links">
           <Link href={`/sources/${source.id}${embed ? "?embed=1" : ""}`} className="ornament-panel-link">
             Open full page →

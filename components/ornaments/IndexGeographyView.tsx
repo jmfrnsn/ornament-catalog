@@ -416,7 +416,7 @@ function GeographyPanel({
 
         {selectedGroup ? (
           <SpecimenPanel
-            label={`${selectedGroup.region.name}, ${selectedGroup.items.length} ${selectedGroup.items.length === 1 ? "specimen" : "specimens"}`}
+            label={openItem ? openItem.figure.source.title : `${selectedGroup.region.name}, ${selectedGroup.items.length} ${selectedGroup.items.length === 1 ? "specimen" : "specimens"}`}
             onClose={closePanel}
             onBack={openItem ? () => setOpenItemId(null) : undefined}
             backLabel={selectedGroup.region.name}
