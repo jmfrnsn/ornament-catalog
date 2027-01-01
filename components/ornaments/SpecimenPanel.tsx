@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
@@ -20,7 +21,10 @@ function useIsPhone() {
   return useSyncExternalStore(subscribePhone, () => window.matchMedia(PHONE_QUERY).matches, () => false);
 }
 
-/** Shared right-hand panel for grid and globe. Esc closes it. */
+/**
+ * Shared right-hand panel for list, grid and globe. Esc closes it.
+ * Without onClose it is a passive preview: no close control and no phone sheet.
+ */
 export function SpecimenPanel({
   label,
   onClose,
@@ -29,12 +33,13 @@ export function SpecimenPanel({
   children,
 }: {
   label: string;
-  onClose: () => void;
+  onClose?: () => void;
   onBack?: () => void;
   backLabel?: string;
   children: ReactNode;
 }) {
   useEffect(() => {
+    if (!onClose) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
     };
@@ -42,13 +47,13 @@ export function SpecimenPanel({
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  const isPhone = useIsPhone();
+  const isSheet = useIsPhone() && Boolean(onClose);
   const panelRef = useRef<HTMLElement>(null);
   // A sticky panel starts below the page header, then rises to the top as the page
   // scrolls. Sizing it to the visible space keeps its bottom on the viewport edge.
   useEffect(() => {
     const panel = panelRef.current;
-    if (!panel || isPhone || panel.closest(".ornament-geo-layout")) return;
+    if (!panel || isSheet || panel.closest(".ornament-geo-layout")) return;
     let frame = 0;
     const fit = () => {
       cancelAnimationFrame(frame);
@@ -58,17 +63,20 @@ export function SpecimenPanel({
       });
     };
     fit();
+    // Measure again once the view's entrance animation has settled.
+    const settle = window.setTimeout(fit, 600);
     window.addEventListener("scroll", fit, { passive: true });
     window.addEventListener("resize", fit);
     return () => {
       cancelAnimationFrame(frame);
+      window.clearTimeout(settle);
       window.removeEventListener("scroll", fit);
       window.removeEventListener("resize", fit);
     };
-  }, [isPhone]);
+  }, [isSheet]);
 
   const panel = (
-    <aside ref={panelRef} className={`ornament-panel${isPhone ? " is-sheet" : ""}`} aria-label={label} data-testid="specimen-panel">
+    <aside ref={panelRef} className={`ornament-panel${isSheet ? " is-sheet" : ""}${onClose ? "" : " is-preview"}`} aria-label={label} data-testid="specimen-panel">
       <div className="ornament-panel-bar">
         {onBack ? (
           <button type="button" className="ornament-panel-action" onClick={onBack}>
@@ -77,20 +85,22 @@ export function SpecimenPanel({
         ) : (
           <span className="ornament-panel-title">{label}</span>
         )}
-        <button
-          type="button"
-          className="ornament-panel-action"
-          aria-label="Close panel"
-          onClick={onClose}
-        >
-          Close
-        </button>
+        {onClose ? (
+          <button
+            type="button"
+            className="ornament-panel-action"
+            aria-label="Close panel"
+            onClick={onClose}
+          >
+            Close
+          </button>
+        ) : null}
       </div>
       <div className="ornament-panel-body">{children}</div>
     </aside>
   );
 
-  if (!isPhone) return panel;
+  if (!isSheet) return panel;
   return createPortal(
     <>
       <div className="ornament-panel-scrim" aria-hidden onClick={onClose} />
@@ -108,7 +118,7 @@ function originText(figure: OrnamentFigure) {
     : region.name;
 }
 
-export function SpecimenDetail({ figure }: { figure: OrnamentFigure }) {
+export function SpecimenDetail({ figure, embed = false }: { figure: OrnamentFigure; embed?: boolean }) {
   const { source } = figure;
   const meta = [
     { label: "By", value: source.creator },
@@ -122,11 +132,16 @@ export function SpecimenDetail({ figure }: { figure: OrnamentFigure }) {
     <article className="ornament-panel-detail" data-testid={`specimen-detail-${source.id}`}>
       <header className="ornament-panel-head">
         <h2 className="ornament-panel-heading">{source.title}</h2>
-        {source.url ? (
-          <a href={source.url} target="_blank" rel="noreferrer" className="ornament-panel-link">
-            View object at {source.type || "source"} →
-          </a>
-        ) : null}
+        <div className="ornament-panel-links">
+          <Link href={`/sources/${source.id}${embed ? "?embed=1" : ""}`} className="ornament-panel-link">
+            Open full page →
+          </Link>
+          {source.url ? (
+            <a href={source.url} target="_blank" rel="noreferrer" className="ornament-panel-link">
+              {source.type || "Source"} ↗
+            </a>
+          ) : null}
+        </div>
       </header>
       <div className="ornament-panel-image">
         {source.imageUrl ? (
