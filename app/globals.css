@@ -203,6 +203,11 @@ body {
 }
 
 /* Index list: same border language as the grid */
+:root {
+  /* Shared by the list header row and the panel bar so their rules line up */
+  --panel-bar-height: 2.75rem;
+}
+
 .ornament-index-list {
   --index-list-preview: min(40vw, 32rem);
   width: 100%;
@@ -240,8 +245,9 @@ body {
 }
 
 .ornament-index-list-cols {
+  height: var(--panel-bar-height);
   border-bottom: 1px solid var(--index-rule);
-  padding: 0.65rem var(--index-list-pad);
+  padding: 0 var(--index-list-pad);
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 11px;
   font-weight: 300;
@@ -265,7 +271,7 @@ body {
 
 .ornament-index-list-lead {
   display: grid;
-  grid-template-columns: 2.5rem 2.75rem;
+  grid-template-columns: 2.5rem 2.5rem;
   justify-content: start;
   align-items: center;
   justify-items: center;
@@ -309,8 +315,8 @@ body {
 .ornament-index-list-thumb {
   position: relative;
   display: block;
-  width: 1.5rem;
-  height: 1.875rem;
+  width: 2.25rem;
+  height: 2.75rem;
   overflow: hidden;
 }
 
@@ -420,7 +426,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 2.75rem;
+  height: var(--panel-bar-height);
   padding: 0 1.5rem;
   border-bottom: 1px solid var(--index-rule);
   font-size: 11px;
@@ -428,9 +434,17 @@ body {
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
-.ornament-panel-title { color: var(--ink); }
+.ornament-panel-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
+}
 .ornament-panel-action {
-  min-height: 2.75rem;
+  flex: none;
+  align-self: stretch;
   cursor: pointer;
   text-transform: uppercase;
   color: color-mix(in srgb, var(--ink) 80%, transparent);
@@ -446,14 +460,6 @@ body {
   padding: 1.25rem 1.5rem 0;
 }
 .ornament-panel-image { position: relative; flex: 1 1 auto; min-height: 16rem; margin: 1.25rem 1.5rem; }
-.ornament-panel-heading {
-  font-family: var(--font-serif), "Times New Roman", serif;
-  font-size: 1.125rem;
-  line-height: 1.35;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-  text-wrap: pretty;
-}
 .ornament-panel-meta {
   display: grid;
   padding: 1.25rem 1.5rem 1.5rem;
@@ -486,7 +492,7 @@ body {
 .ornament-panel-rows li { border-bottom: 1px solid var(--index-rule); }
 .ornament-panel-row {
   display: grid;
-  grid-template-columns: 2rem 1.5rem 7rem minmax(0, 1fr);
+  grid-template-columns: 2rem 2.25rem 7rem minmax(0, 1fr);
   align-items: center;
   column-gap: 0.75rem;
   width: 100%;
@@ -500,7 +506,7 @@ body {
 
 @media (max-width: 767px) {
   .ornament-index-split.is-open { grid-template-columns: minmax(0, 1fr); }
-  .ornament-index-list-lead { grid-template-columns: 2rem 1.5rem; column-gap: 0.5rem; }
+  .ornament-index-list-lead { grid-template-columns: 2rem 2.5rem; column-gap: 0.5rem; }
 }
 
 .ornament-panel.is-sheet {
