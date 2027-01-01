@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { motion } from "motion/react";
 
 import { ArchiveSourceButton } from "@/components/ornaments/ArchiveSourceButton";
@@ -44,24 +44,20 @@ function cellText(value: string | null | undefined) {
 function IndexListRow({
   figure,
   index,
-  selected,
-  pinned,
+  open,
   isAdmin,
   reduceMotion,
   embed,
-  onActivate,
-  onPin,
+  onOpen,
   onArchiveChange,
 }: {
   figure: OrnamentFigure;
   index: number;
-  selected: boolean;
-  pinned: boolean;
-  onPin: () => void;
+  open: boolean;
+  onOpen: () => void;
   isAdmin: boolean;
   reduceMotion: boolean;
   embed: boolean;
-  onActivate: () => void;
   onArchiveChange: (sourceId: string, nextArchived: boolean) => void;
 }) {
   const linkRef = useRef<HTMLAnchorElement>(null);
@@ -70,10 +66,7 @@ function IndexListRow({
     ?.trim()
     .replace(/^Anonymous,\s*/i, "");
 
-  const activate = () => {
-    setActiveRow(linkRef.current);
-    onActivate();
-  };
+  const activate = () => setActiveRow(linkRef.current);
 
   return (
     <motion.li
@@ -84,22 +77,20 @@ function IndexListRow({
         delay: reduceMotion ? 0 : Math.min(index * 0.018, 0.4),
         ease: [0.22, 1, 0.36, 1],
       }}
-      className={`ornament-index-list-row group relative ${
-        selected ? "is-active" : ""
-      }${pinned ? " is-open" : ""}`}
+      className={`ornament-index-list-row group relative${open ? " is-open" : ""}`}
     >
       <Link
         ref={linkRef}
         href={sourceHref(figure.source.id, embed)}
         className="ornament-index-list-link relative z-[1] origin-center transition-transform duration-150 ease-out active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100"
-        aria-current={pinned ? "true" : undefined}
+        aria-current={open ? "true" : undefined}
         aria-label={figure.source.title}
         onMouseEnter={activate}
         onFocus={activate}
         onClick={(event) => {
           if (!isPlainClick(event)) return;
           event.preventDefault();
-          onPin();
+          onOpen();
         }}
       >
         <span className="ornament-index-list-lead">
@@ -152,31 +143,13 @@ export function IndexListView({
   reduceMotion = false,
   embed = false,
 }: IndexListViewProps) {
-  const [activeId, setActiveId] = useState<string | null>(
-    figures[0]?.source.id ?? null,
-  );
-
-  useEffect(() => {
-    if (figures.length === 0) {
-      setActiveId(null);
-      return;
-    }
-    if (!activeId || !figures.some((figure) => figure.source.id === activeId)) {
-      setActiveId(figures[0]!.source.id);
-    }
-  }, [activeId, figures]);
-
-  // Hover previews a row in the panel; a click pins it there until closed.
-  const [pinnedId, setPinnedId] = useState<string | null>(null);
-
-  const active =
-    figures.find((figure) => figure.source.id === activeId) ?? figures[0] ?? null;
-  const pinned = figures.find((figure) => figure.source.id === pinnedId) ?? null;
-  const shown = pinned ?? active;
+  const [openId, setOpenId] = useState<string | null>(null);
+  const openFigure = figures.find((figure) => figure.source.id === openId) ?? null;
+  const closePanel = useCallback(() => setOpenId(null), []);
 
   return (
     <div className="ornament-index-list">
-      <div className="ornament-index-list-frame">
+      <div className={`ornament-index-list-frame${openFigure ? " is-open" : ""}`}>
         <div className="ornament-index-list-main">
           <div className="ornament-index-list-cols" aria-hidden="true">
             <span />
@@ -191,25 +164,20 @@ export function IndexListView({
                 key={figure.source.id}
                 figure={figure}
                 index={index}
-                selected={figure.source.id === active?.source.id}
-                pinned={figure.source.id === pinned?.source.id}
+                open={figure.source.id === openFigure?.source.id}
                 isAdmin={isAdmin}
                 reduceMotion={reduceMotion}
                 embed={embed}
-                onActivate={() => setActiveId(figure.source.id)}
-                onPin={() => setPinnedId(figure.source.id === pinned?.source.id ? null : figure.source.id)}
+                onOpen={() => setOpenId(figure.source.id === openFigure?.source.id ? null : figure.source.id)}
                 onArchiveChange={onArchiveChange}
               />
             ))}
           </SlidingHighlightList>
         </div>
 
-        {shown ? (
-          <SpecimenPanel
-            label={pinned ? "Specimen" : "Preview"}
-            onClose={pinned ? () => setPinnedId(null) : undefined}
-          >
-            <SpecimenDetail figure={shown} embed={embed} />
+        {openFigure ? (
+          <SpecimenPanel label="Specimen" onClose={closePanel}>
+            <SpecimenDetail figure={openFigure} embed={embed} />
           </SpecimenPanel>
         ) : null}
       </div>

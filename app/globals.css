@@ -210,11 +210,12 @@ body {
 
 .ornament-index-list-frame {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--index-list-preview);
+  grid-template-columns: minmax(0, 1fr);
   align-items: stretch;
   border-left: 1px solid var(--index-rule);
   border-bottom: 1px solid var(--index-rule);
 }
+.ornament-index-list-frame.is-open { grid-template-columns: minmax(0, 1fr) var(--index-list-preview); }
 .ornament-index-list-frame > .ornament-panel { border-right: 1px solid var(--index-rule); }
 
 .ornament-index-list-main {
@@ -347,11 +348,7 @@ body {
 }
 
 @media (max-width: 767px) {
-  .ornament-index-list {
-    --index-list-preview: 0px;
-  }
-
-  .ornament-index-list-frame {
+  .ornament-index-list-frame.is-open {
     grid-template-columns: 1fr;
   }
 
@@ -367,16 +364,12 @@ body {
       minmax(0, 1fr)
       6.5rem;
   }
-
-  .ornament-index-list-frame > .ornament-panel.is-preview {
-    display: none;
-  }
 }
 
 /* Beside the panel, a narrower lead keeps Era, Year and By readable */
 @media (min-width: 768px) and (max-width: 1279px) {
-  .ornament-index-list-cols,
-  .ornament-index-list-link { --index-list-lead: 6.5rem; }
+  .is-open .ornament-index-list-cols,
+  .is-open .ornament-index-list-link { --index-list-lead: 6.5rem; }
 }
 
 /* Era filters span two head columns on wide screens */
@@ -436,7 +429,6 @@ body {
   text-transform: uppercase;
 }
 .ornament-panel-title { color: var(--ink); }
-.ornament-panel.is-preview .ornament-panel-title { color: color-mix(in srgb, var(--ink) 72%, transparent); }
 .ornament-panel-action {
   min-height: 2.75rem;
   cursor: pointer;
