@@ -89,7 +89,7 @@ function SpecimenCell({
           event.preventDefault();
           onOpen();
         }}
-        className="flex h-full min-h-0 flex-col items-center px-6 py-8 sm:px-8 sm:py-10"
+        className="flex h-full min-h-0 flex-col items-center px-4 py-6 sm:px-8 sm:py-10"
       >
         <div className="relative mx-auto w-full max-w-[9.5rem] flex-1">
           <div className="relative aspect-[4/5] w-full">
@@ -103,7 +103,7 @@ function SpecimenCell({
               />
             ) : (
               <div className="flex h-full items-center justify-center font-serif text-xs text-ink/80">
-                —
+                No image
               </div>
             )}
           </div>

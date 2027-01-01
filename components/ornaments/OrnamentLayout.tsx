@@ -24,7 +24,7 @@ export function OrnamentLayout({
       >
         {title ? (
           <header className="mb-10 md:mb-14">
-            <h1 className="font-serif text-2xl tracking-[-0.05em] text-ink md:text-3xl">
+            <h1 className="font-serif text-2xl tracking-[-0.03em] text-ink md:text-3xl">
               {title}
             </h1>
           </header>

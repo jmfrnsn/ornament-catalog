@@ -40,7 +40,7 @@ export function OrnamentImage({
         aria-label={alt ? `${alt}: image unavailable` : "Image unavailable"}
         className={`flex items-center justify-center bg-ink/5 p-1 text-center font-mono text-[10px] text-ink/80 ${props.fill ? "absolute inset-0" : ""}`}
       >
-        {alt ? "Image unavailable" : "—"}
+        {alt ? "Image unavailable" : "Unavailable"}
       </span>
     );
   }
